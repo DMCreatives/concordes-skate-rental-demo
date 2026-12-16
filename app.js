@@ -115,7 +115,7 @@
   function header(active){
     const links = [['index.html','Overview'],['signup.html','Parent sign-up'],['admin.html','Admin'],['skate.html?id=GC-SK-027',"<span class=\"nav-long\">Rowan's skates</span><span class=\"nav-short\">Rowan's pair</span>"]];
     return '<div class="demo-banner"><b>Demo</b> · Gloucester Concordes skate rental concept · example data</div>'
-      + '<header class="top"><div class="top-in"><a class="brand" href="index.html"><img class="brand-logo" src="assets/concordes-wordmark-badge.png" alt="Gloucester Concordes"><span class="brand-text">Skate Rental<small>Season ' + SEASON + '</small></span></a>'
+      + '<header class="top"><div class="top-in"><a class="brand" href="index.html"><img class="brand-logo" src="assets/concordes-lockup-aqua.png" alt="Gloucester Concordes"><span class="brand-text">Skate Rental<small>Season ' + SEASON + '</small></span></a>'
       + '<nav class="main">' + links.map(l => '<a href="'+l[0]+'"'+(l[0]===active?' class="active"':'')+'>'+l[1]+'</a>').join('') + '</nav></div></header>';
   }
   function mountHeader(active){

@@ -9,14 +9,14 @@
 <link rel="icon" href="assets/concordes-logo-badge.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612161624">
+<link rel="stylesheet" href="styles.css?v=202612161648">
 </head>
 <body>
 <div id="site-header"></div>
 <main id="main"></main>
 <div id="site-footer"></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-<script src="app.js?v=202612161624"></script>
+<script src="app.js?v=202612161648"></script>
 <script>
 CR.mountHeader('skate.html?id=GC-SK-027');
 const esc = CR.esc;
@@ -70,7 +70,7 @@ function render(){
     + (adminView || p.id !== 'GC-SK-027' ? '' : '<figure class="pair-photo"><picture><source type="image/webp" srcset="img/rowan/hero-800.webp 800w, img/rowan/hero.webp 1600w" sizes="(min-width: 820px) 1080px, 100vw"><img src="' + ROWAN_IMG.hero + '" srcset="img/rowan/hero-800.jpg 800w, img/rowan/hero.jpg 1600w" sizes="(min-width: 820px) 1080px, 100vw" alt="Rowan\'s skate: black short-track boot on its blade with blue blade guards" width="1600" height="952"></picture><figcaption>Pair ' + p.id + ' · photo on file</figcaption></figure>')
     + (adminView && p.id === 'GC-SK-027' ? adminGallery(p) : '')
     + (!adminView && p.status === 'awaiting' ? '<section class="card handover-card no-print"><h2>' + (p.handover === 'scanned' ? 'Thank you, your scan is recorded' : 'Confirm you have received these skates') + '</h2>'
-        + '<p class="small">Please check the skates now. If you notice any damage or problem that isn\'t listed in the condition history, report it with photos using <b>Help! My skates are damaged!</b> within the first few days, so you\'re not charged for anything that was already there.</p>'
+        + '<p class="small">Please check the skates now. If you notice any damage or problem that isn\'t listed in the condition history, report it with photos using <b>Report a problem</b> within the first few days, so you\'re not charged for anything that was already there.</p>'
         + (p.handover === 'scanned' ? '' : '<button class="btn block" id="hoConfirm">Confirm I have received these skates</button>')
         + '<p class="proto-note"><span class="proto-label">Prototype note</span>In production this confirmation syncs live to the rental desk and lets the admin mark the pair handed over. In this demo it is saved on this phone only.</p></section>' : '')
     + '<div class="grid side">'
@@ -87,16 +87,18 @@ function render(){
     + (p.status === 'available' ? '<a class="btn block" href="admin.html?action=checkout&id=' + p.id + '">Check out to a skater</a>' : '')
     + (p.status === 'repair' ? '<a class="btn ok block" href="admin.html?action=repaired&id=' + p.id + '">Mark repaired</a>' : '')
     + '<a class="btn ghost block" href="admin.html?reprint=' + p.id + '">Reprint sticker</a></div></section>'
-    + (adminView ? '' : '<section class="card no-print help-card"><h2>Help! My skates are damaged!</h2>'
-        + '<p class="small">Found damage or a problem that isn\'t listed in the condition history? Let the rental desk know early. Reporting it when you receive the skates keeps things fair, so you\'re not charged for damage that was already there.</p>'
-        + '<label class="btn secondary block" for="helpPhoto" style="cursor:pointer">Add a photo</label><input type="file" id="helpPhoto" accept="image/*" capture="environment" hidden><div id="helpPrev" class="photo-grid" style="margin-top:8px"></div>'
-        + '<button class="btn block" id="helpSubmit" style="margin-top:8px">Submit report</button><div id="helpMsg" hidden style="margin-top:10px">' + NOTE('This card is a preview for the presentation. It will be made functional later, so reports and photos will reach the rental desk and be added to the pair\'s condition history.') + '</div></section>')
-    + '<section class="card no-print"><h2>Parent</h2><p class="muted small">Something wrong with the skates? Loose blade, broken buckle, wrong size?</p><button class="btn secondary block" id="problemBtn">Report a problem</button></section>'
+
+    + (adminView ? '' : '<section class="card no-print" id="reportCard"><h2>Report a problem</h2>'
+        + '<p class="small">Found damage or a problem that isn\'t listed in the condition history? Loose blade, broken buckle, wrong size? Let the rental desk know early. Reporting it when you receive the skates keeps things fair, so you\'re not charged for damage that was already there.</p>'
+        + '<label for="rpType">What\'s wrong?</label><select id="rpType"><option>Damage not listed in the condition history</option><option>Loose or damaged blade</option><option>Broken buckle or strap</option><option>Doesn\'t fit / wrong size</option><option>Other</option></select>'
+        + '<label for="rpNote">Details</label><textarea id="rpNote" rows="3" placeholder="Describe what you noticed"></textarea>'
+        + '<label class="btn secondary block" for="rpPhoto" style="cursor:pointer;margin-top:12px">Add photos</label><input type="file" id="rpPhoto" accept="image/*" multiple hidden><div id="rpPrev" class="photo-grid" style="margin-top:8px"></div>'
+        + '<button class="btn block" id="rpSend" style="margin-top:8px">Submit report</button><div id="rpMsg" hidden style="margin-top:10px"></div></section>')
     + '<section class="card"><div class="row"><img src="assets/concordes-logo.png" alt="Gloucester Concordes logo" style="width:140px;height:auto"><div class="muted small">Bob MacQuarrie Recreation Complex<br>1490 Youville Dr, Orléans</div></div></section>'
     + '</div></div>';
 
   document.getElementById('editBtn').addEventListener('click', () => openEdit(p, size, brand));
-  document.getElementById('problemBtn').addEventListener('click', () => openProblem(p));
+  
 }
 
 function openDlg(html){ document.getElementById('dlgBody').innerHTML = html; if (!dlg.open) dlg.showModal(); const c = dlg.querySelector('[data-close]'); if (c) c.addEventListener('click', () => dlg.close()); }
@@ -129,12 +131,22 @@ function openProblem(p){
   });
 }
 render();
-const hp = document.getElementById('helpPhoto');
-if (hp) hp.addEventListener('change', async e => { if (e.target.files[0]) { const d = await CR.fileToDataUrl(e.target.files[0]); document.getElementById('helpPrev').innerHTML = '<figure><img src="' + d + '" alt="Selected photo"></figure>'; } });
-const hs = document.getElementById('helpSubmit');
-if (hs) hs.addEventListener('click', () => { document.getElementById('helpMsg').hidden = false; });
-const hc = document.getElementById('hoConfirm');
-if (hc) hc.addEventListener('click', () => { CR.updatePair(id, x => { x.handover = 'scanned'; x.handoverAt = CR.today(); x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Parent scan', note: 'Parent confirmed receiving the skates from the record page.', by: 'Parent' }); }); render(); CR.toast('Thank you, receipt confirmed'); });
+let rpPhotos = [];
+function wireReport(){
+  const rpPhoto = document.getElementById('rpPhoto');
+  if (rpPhoto) rpPhoto.addEventListener('change', async e => { for (const f of e.target.files) rpPhotos.push(await CR.fileToDataUrl(f)); document.getElementById('rpPrev').innerHTML = rpPhotos.map(d => '<figure><img src="' + d + '" alt="Selected photo"></figure>').join(''); });
+  const rpSend = document.getElementById('rpSend');
+  if (rpSend) rpSend.addEventListener('click', () => {
+    const note = document.getElementById('rpNote').value.trim();
+    const n = rpPhotos.length;
+    CR.updatePair(id, x => x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Problem reported by parent', note: document.getElementById('rpType').value + (note ? '. ' + note : '') + (n ? ' (' + n + ' photo' + (n > 1 ? 's' : '') + ' attached)' : ''), photo: rpPhotos[0] || null, by: 'Parent' }));
+    rpPhotos = [];
+    render(); wireReport();
+    const m = document.getElementById('rpMsg'); if (m) { m.hidden = false; m.innerHTML = '<div class="callout ok small"><b>Thanks, your report was sent.</b> It now appears in this pair\'s condition history.</div>' + NOTE('In the finished system the rental desk would be notified and the photos added to the condition history.'); }
+    const c = document.getElementById('reportCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+wireReport();
 </script>
 </body>
 </html>
