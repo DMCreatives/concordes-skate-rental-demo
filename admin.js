@@ -48,7 +48,7 @@ function actions(p){
   if (p.status === 'rented' || p.status === 'overdue') h += '<button class="btn sm ok" data-act="checkin" data-id="' + p.id + '">Check in</button> <button class="btn sm secondary" data-act="damage" data-id="' + p.id + '">Charge damage</button> ';
   if (p.status === 'repair') h += '<button class="btn sm ok" data-act="repaired" data-id="' + p.id + '">Mark repaired</button> ';
   if (p.id === 'GC-SK-027') h += '<a class="btn sm ghost" href="skate.html?id=' + p.id + '&view=admin">Photos</a> ';
-  h += '<button class="btn sm ghost" data-act="edit" data-id="' + p.id + '">Edit</button>';
+  h += '<button class="btn sm ghost" data-act="edit" data-id="' + p.id + '">Edit</button> <button class="btn sm ghost" data-act="reprint" data-id="' + p.id + '">Reprint sticker</button>';
   return h;
 }
 
@@ -62,6 +62,7 @@ document.addEventListener('click', async e => {
     CR.toast('Reminder recorded (prototype: no message is sent)'); render(); return;
   }
   if (b.dataset.assign !== undefined) { openAssign(Number(b.dataset.assign)); return; }
+  if (b.dataset.act === 'reprint') { AdminQR.openSticker(b.dataset.id, 'Reprint sticker · ' + b.dataset.id); return; }
   if (b.dataset.act) openAction(b.dataset.act, b.dataset.id);
 });
 
@@ -105,7 +106,7 @@ function openAction(act, id){
       const btn = $('#dmgSave'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Processing…';
       setTimeout(() => {
         CR.updatePair(id, x => { x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Damage charge', note: '$' + amt.toFixed(2) + ' charged to saved card' + (x.cardLast4 ? ' ···· ' + x.cardLast4 : '') + '. ' + $('#dmgReason').value.trim() + ' Parent notified with photo evidence.', photo: pendingPhoto, by: 'Admin' }); });
-        openDlg('<div style="text-align:center"><div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>$' + amt.toFixed(2) + ' recorded</h2><p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system a receipt and photo evidence would be emailed to the parent. No real payment is processed in this prototype.</p><p></p><button class="btn" data-close>Done</button></div>');
+        openDlg('<div style="text-align:center"><div class="success-mark"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>$' + amt.toFixed(2) + ' recorded</h2><p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system a receipt and photo evidence would be emailed to the parent. No real payment is processed in this prototype.</p><p></p><button class="btn" data-close>Done</button></div>');
         render();
       }, 900);
     });
@@ -147,3 +148,4 @@ function openAssign(i){
     dlg.close(); CR.toast(id + ' (size ' + p.size + ') assigned to ' + r.skater); render();
   });
 }
+

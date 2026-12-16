@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e2349">
 <title>Parent Sign-up · Concordes Skate Rental Demo</title>
 <link rel="icon" href="assets/concordes-logo-badge.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612161622">
 </head>
 <body>
 <div id="site-header"></div>
@@ -39,7 +40,7 @@
       <div><label for="phone">Mobile (for reminders)</label><input type="tel" id="phone" autocomplete="tel" placeholder="613-555-0123"></div>
     </div>
     <div class="callout info" style="margin-top:18px"><b>No need to choose a size.</b> Your skater will be sized at the season skate fitting. The rental desk assigns the right pair there.</div>
-    <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn" data-next>Continue <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn" data-next>Continue <svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </section>
 
   <!-- STEP 2 -->
@@ -50,7 +51,7 @@
     <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="0" style="accent-color:var(--brand)"> New skater · first season free</span><b>$0 <span class="placeholder-tag">example</span></b></label>
     <div class="fee-box total"><span><b>Due today</b><div class="muted small">Rental fee only. The deposit is <u>not</u> charged.</div></span><b id="dueToday" style="font-size:1.3rem">$120</b></div>
     <p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system the rental fee could be paid online here, or stay in ICEREG, where program and rental fees are already paid by card. No payment is taken in this prototype.</p>
-    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>Back</button><button type="button" class="btn" data-next>Continue to deposit <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>Back</button><button type="button" class="btn" data-next>Continue to deposit <svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </section>
 
   <!-- STEP 3 -->
@@ -71,7 +72,7 @@
     </div>
     <label class="check"><input type="checkbox" id="authCheck"><span>I authorize the Gloucester Concordes to keep this card on file and to charge <b>up to $200</b> only if the rented skates are damaged, lost, or not returned.</span></label>
     <div class="err" id="authErr">Please tick the authorization box to continue.</div>
-    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>Back</button><button type="button" class="btn" data-next>Save card &amp; continue <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>Back</button><button type="button" class="btn" data-next>Save card &amp; continue <svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </section>
 
   <!-- STEP 4 -->
@@ -105,18 +106,18 @@
 
   <!-- STEP 5 -->
   <section class="card panel" data-step="4" style="text-align:center">
-    <div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="success-mark"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1>Rental request received</h1>
     <p class="muted">Confirmation <b id="confId"></b> · a confirmation email would be sent to <b id="confEmail"></b> .</p><p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system a confirmation email would be sent to the parent. Nothing is sent from this prototype.</p>
     <div style="max-width:520px;margin:0 auto;text-align:left">
       <dl class="kv" id="summary"></dl>
     </div>
     <div class="callout ok" style="max-width:520px;margin:14px auto;text-align:left"> Card ending <b id="confCard"></b> saved for the deposit authorization. <b>$0 deposit charged.</b> Next: skate fitting at the rink, where a QR-tagged pair is scanned and assigned to your skater.</div>
-    <div class="row" style="justify-content:center"><a class="btn" href="admin.html">See it in the admin dashboard <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn secondary" href="signup.html">Start another</a></div>
+    <div class="row" style="justify-content:center"><a class="btn" href="admin.html">See it in the admin dashboard <svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn secondary" href="signup.html">Start another</a></div>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="app.js"></script>
+<script src="app.js?v=202612161622"></script>
 <script>
 CR.mountHeader('signup.html');
 const $ = s => document.querySelector(s);

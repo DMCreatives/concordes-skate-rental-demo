@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e2349">
 <title>Skate Record · Concordes Skate Rental Demo</title>
 <link rel="icon" href="assets/concordes-logo-badge.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612161622">
 </head>
 <body>
 <div id="site-header"></div>
 <main id="main"></main>
 <div id="site-footer"></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=202612161622"></script>
 <script>
 CR.mountHeader('skate.html?id=GC-SK-027');
 const esc = CR.esc;
@@ -81,7 +82,7 @@ function render(){
     + ((p.status === 'rented' || p.status === 'overdue') ? '<a class="btn ok block" href="admin.html?action=checkin&id=' + p.id + '">Check in</a><a class="btn danger block" href="admin.html?action=damage&id=' + p.id + '">Report damage</a>' : '')
     + (p.status === 'available' ? '<a class="btn block" href="admin.html?action=checkout&id=' + p.id + '">Check out to a skater</a>' : '')
     + (p.status === 'repair' ? '<a class="btn ok block" href="admin.html?action=repaired&id=' + p.id + '">Mark repaired</a>' : '')
-    + '<a class="btn ghost block" href="qr.html?id=' + p.id + '">QR sticker for this pair</a></div></section>'
+    + '<a class="btn ghost block" href="admin.html?reprint=' + p.id + '">Reprint sticker</a></div></section>'
     + (adminView ? '' : '<section class="card no-print help-card"><h2>Help! My skates are damaged!</h2>'
         + '<p class="small">Found damage or a problem that isn\'t listed in the condition history? Let the rental desk know early. Reporting it when you receive the skates keeps things fair, so you\'re not charged for damage that was already there.</p>'
         + '<label class="btn secondary block" for="helpPhoto" style="cursor:pointer">Add a photo</label><input type="file" id="helpPhoto" accept="image/*" capture="environment" hidden><div id="helpPrev" class="photo-grid" style="margin-top:8px"></div>'
@@ -119,7 +120,7 @@ function openProblem(p){
   document.getElementById('pPhoto').addEventListener('change', async e => { if (e.target.files[0]) { probPhoto = await CR.fileToDataUrl(e.target.files[0]); document.getElementById('pPrev').innerHTML = '<figure><img src="' + probPhoto + '" alt=""></figure>'; } });
   document.getElementById('pSend').addEventListener('click', () => {
     CR.updatePair(p.id, x => x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Problem reported by parent', note: document.getElementById('pType').value + '. ' + document.getElementById('pNote').value.trim(), photo: probPhoto, by: 'Parent' }));
-    openDlg('<div style="text-align:center"><div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks, report logged</h2><p class="muted">It now appears in this pair\'s condition history.<p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system the rental desk would be notified.</p></p><button class="btn" data-close>Done</button></div>');
+    openDlg('<div style="text-align:center"><div class="success-mark"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks, report logged</h2><p class="muted">It now appears in this pair\'s condition history.<p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system the rental desk would be notified.</p></p><button class="btn" data-close>Done</button></div>');
     render();
   });
 }
