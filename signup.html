@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f2486">
+<title>Parent Sign-up · Concordes Skate Rental Demo</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="row between" style="margin-bottom:12px">
+    <div><h1 style="margin:0">Parent sign-up</h1><div class="muted small">Season 2026–27 · takes about 2 minutes</div></div>
+    <span class="badge demo plain">Demo · no real payment</span>
+  </div>
+
+  <div class="steps" id="steps">
+    <div class="s cur"><i></i><span>Skater</span></div>
+    <div class="s"><i></i><span>Rental fee</span></div>
+    <div class="s"><i></i><span>Deposit card</span></div>
+    <div class="s"><i></i><span>Agreement</span></div>
+    <div class="s"><i></i><span>Done</span></div>
+  </div>
+
+  <form id="form" novalidate>
+  <!-- STEP 1 -->
+  <section class="card panel active" data-step="0">
+    <h2>Skater information</h2>
+    <div class="fields two">
+      <div><label for="skater">Skater's full name</label><input type="text" id="skater" autocomplete="off" placeholder="e.g. Rowan McDonell"><div class="err">Please enter the skater's name.</div></div>
+      <div><label for="age">Skater's age</label><input type="number" id="age" min="4" max="99" inputmode="numeric" placeholder="e.g. 9"></div>
+      <div><label for="parent">Parent / guardian name</label><input type="text" id="parent" autocomplete="name" placeholder="e.g. Darcy McDonell"><div class="err">Please enter the parent or guardian's name.</div></div>
+      <div><label for="program">Program</label><select id="program"><option>Active Start</option><option selected>Fundamentals</option><option>Train to Train</option><option>Train to Compete</option><option>Interclub Youth</option><option>Active for Life / Masters</option></select></div>
+      <div><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please enter an email.</div></div>
+      <div><label for="phone">Mobile (for reminders)</label><input type="tel" id="phone" autocomplete="tel" placeholder="613-555-0123"></div>
+    </div>
+    <h3 style="margin-top:18px">Size</h3>
+    <div class="fields two">
+      <div><label for="foot">Foot length (cm)</label><input type="number" id="foot" step="0.1" inputmode="decimal" placeholder="e.g. 21.5"><div class="hint">Measure heel to longest toe. Used to suggest a boot size.</div></div>
+      <div><label for="boot">Boot size</label><select id="boot"><option value="">Not sure — fit at the rink</option></select></div>
+    </div>
+    <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn" data-next>Continue →</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card panel" data-step="1">
+    <h2>Rental fee</h2>
+    <p class="muted small">Example values based on the club's published 2024–25 newsletter (free for new skaters' first season, $120 for returning members). The club sets the real amounts.</p>
+    <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="120" checked style="accent-color:var(--purple)"> Returning member · season rental</span><b>$120 <span class="placeholder-tag">example</span></b></label>
+    <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="0" style="accent-color:var(--purple)"> New skater · first season free</span><b>$0 <span class="placeholder-tag">example</span></b></label>
+    <div class="fee-box total"><span><b>Due today</b><div class="muted small">Rental fee only. The deposit is <u>not</u> charged.</div></span><b id="dueToday" style="font-size:1.3rem">$120</b></div>
+    <div class="callout info">💳 In a real system the rental fee would be paid online here (or stay in ICEREG, where program and rental fees are already paid by card). <b>Demo: no payment is taken.</b></div>
+    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Continue to deposit →</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card panel" data-step="2">
+    <h2>Save a card for the deposit authorization</h2>
+    <div class="callout info">
+      <b>Replaces the $200 cheque.</b> Your card is saved securely but <b>nothing is charged today</b>. The club may charge <b>up to $200 only if</b> the skates are damaged beyond normal wear, lost, or not returned at the end of the season, and will share photo evidence first. When the skates come back in good condition, the authorization is simply released.
+    </div>
+    <label>Card details <span class="badge demo plain">Demo field · don't enter a real card</span></label>
+    <div class="cc">
+      <input type="text" id="ccnum" inputmode="numeric" placeholder="1234 1234 1234 1234" maxlength="19" autocomplete="off">
+      <div class="cc-row"><input type="text" id="ccexp" inputmode="numeric" placeholder="MM / YY" maxlength="7" autocomplete="off"><input type="text" id="cccvc" inputmode="numeric" placeholder="CVC" maxlength="4" autocomplete="off"></div>
+    </div>
+    <div class="hint">Pre-filled with a test card. Only the last 4 digits are kept in this demo.</div>
+    <div class="fields two">
+      <div><label for="ccname">Name on card</label><input type="text" id="ccname" autocomplete="off"></div>
+      <div><label for="ccpostal">Postal code</label><input type="text" id="ccpostal" placeholder="K1C 2X8" autocomplete="off"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="authCheck"><span>I authorize the Gloucester Concordes to keep this card on file and to charge <b>up to $200</b> only if the rented skates are damaged, lost, or not returned.</span></label>
+    <div class="err" id="authErr">Please tick the authorization box to continue.</div>
+    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Save card &amp; continue →</button></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card panel" data-step="3">
+    <h2>Rental agreement</h2>
+    <div style="max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:.9rem">
+      <p><b>Gloucester Concordes Speed Skating Club — Skate Rental Agreement (example text)</b></p>
+      <p>1. The club lends one pair of speed skates to the skater for the 2026–27 season.</p>
+      <p>2. The skates remain club property and must be returned at the end of the season, or earlier if the skater leaves the club or needs a different size.</p>
+      <p>3. The skater/parent will take reasonable care of the skates, including using blade guards off the ice.</p>
+      <p>4. Instead of a deposit cheque, the parent authorizes the club to keep a card on file. Up to $200 may be charged only for damage beyond normal wear, loss, or failure to return the skates. The club will provide photos of any damage before charging.</p>
+      <p>5. Normal wear, and damage from regular skating, is not charged.</p>
+      <p>6. Problems with the skates can be reported at any time by scanning the QR code on the pair.</p>
+    </div>
+    <label class="check"><input type="checkbox" id="agreeCheck"><span>I have read and agree to the rental agreement.</span></label>
+
+    <label>Signature</label>
+    <div class="tabs" id="sigTabs"><button type="button" class="active" data-mode="draw">Draw</button><button type="button" data-mode="type">Type name</button></div>
+    <div id="sigDraw" style="margin-top:10px">
+      <div class="sig-wrap"><canvas class="sig" id="sigCanvas"></canvas></div>
+      <div class="row between"><span class="hint">Sign with your finger or mouse.</span><button type="button" class="btn ghost sm" id="sigClear">Clear</button></div>
+    </div>
+    <div id="sigType" style="margin-top:10px;display:none">
+      <input type="text" id="sigTyped" placeholder="Type your full name">
+      <div class="sig-wrap" style="margin-top:8px"><div class="sig-typed" id="sigPreview"></div></div>
+    </div>
+    <div class="err" id="sigErr">Please agree to the terms and sign before submitting.</div>
+    <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>← Back</button><button type="button" class="btn ok" id="submitBtn">Sign &amp; submit rental</button></div>
+  </section>
+  </form>
+
+  <!-- STEP 5 -->
+  <section class="card panel" data-step="4" style="text-align:center">
+    <div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Rental request received</h1>
+    <p class="muted">Confirmation <b id="confId"></b> · a confirmation email would be sent to <b id="confEmail"></b> (demo: nothing is sent).</p>
+    <div style="max-width:520px;margin:0 auto;text-align:left">
+      <dl class="kv" id="summary"></dl>
+    </div>
+    <div class="callout ok" style="max-width:520px;margin:14px auto;text-align:left">✅ Card ending <b id="confCard"></b> saved for the deposit authorization. <b>$0 deposit charged.</b> Next: skate fitting at the rink, where a QR-tagged pair is scanned and assigned to your skater.</div>
+    <div class="row" style="justify-content:center"><a class="btn" href="admin.html">See it in the admin dashboard →</a><a class="btn secondary" href="signup.html">Start another</a></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="app.js"></script>
+<script>
+CR.mountHeader('signup.html');
+const $ = s => document.querySelector(s);
+let step = 0;
+const panels = [...document.querySelectorAll('.panel')];
+const steps = [...document.querySelectorAll('#steps .s')];
+
+// boot sizes
+const boot = $('#boot');
+for (let s = 28; s <= 45; s++) boot.insertAdjacentHTML('beforeend', '<option>' + s + '</option>');
+$('#foot').addEventListener('input', e => {
+  const cm = parseFloat(e.target.value);
+  if (cm > 10 && cm < 35) { const est = Math.round(cm * 1.5); if (est >= 28 && est <= 45) boot.value = String(est); }
+});
+
+function show(n){
+  step = n;
+  panels.forEach(p => p.classList.toggle('active', +p.dataset.step === n));
+  steps.forEach((s,i) => { s.classList.toggle('cur', i === n); s.classList.toggle('done', i < n); });
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (n === 3) sizeCanvas();
+}
+function markInvalid(el, bad){ el.classList.toggle('invalid', bad); const e = el.parentElement.querySelector('.err'); if (e) e.style.display = bad ? 'block' : 'none'; return !bad; }
+function validate(n){
+  if (n === 0) {
+    const a = markInvalid($('#skater'), !$('#skater').value.trim());
+    const b = markInvalid($('#parent'), !$('#parent').value.trim());
+    const c = markInvalid($('#email'), !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').value.trim()));
+    return a && b && c;
+  }
+  if (n === 2) {
+    const ok = $('#authCheck').checked; $('#authErr').style.display = ok ? 'none' : 'block';
+    const digits = $('#ccnum').value.replace(/\D/g,'');
+    if (digits.length < 12) { $('#ccnum').classList.add('invalid'); return false; }
+    return ok;
+  }
+  return true;
+}
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { if (validate(step)) show(step + 1); }));
+document.querySelectorAll('[data-prev]').forEach(b => b.addEventListener('click', () => show(step - 1)));
+
+document.querySelectorAll('input[name=fee]').forEach(r => r.addEventListener('change', () => { $('#dueToday').textContent = '$' + document.querySelector('input[name=fee]:checked').value; }));
+
+// demo card prefill
+$('#ccnum').value = '4242 4242 4242 4242'; $('#ccexp').value = '12 / 29'; $('#cccvc').value = '123';
+$('#ccnum').addEventListener('input', e => { const d = e.target.value.replace(/\D/g,'').slice(0,16); e.target.value = d.replace(/(.{4})/g,'$1 ').trim(); e.target.classList.remove('invalid'); });
+$('#ccexp').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,4); if (d.length > 2) d = d.slice(0,2) + ' / ' + d.slice(2); e.target.value = d; });
+
+// signature
+let sigMode = 'draw', drawn = false;
+const canvas = $('#sigCanvas'), ctx = canvas.getContext('2d');
+function sizeCanvas(){
+  const r = canvas.getBoundingClientRect(); if (!r.width) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const data = drawn ? canvas.toDataURL() : null;
+  canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1d2a6b';
+  if (data) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = data; }
+}
+window.addEventListener('resize', () => { if (step === 3) sizeCanvas(); });
+let drawing = false, last = null;
+function pos(e){ const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+canvas.addEventListener('pointerdown', e => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p; drawn = true; });
+['pointerup','pointercancel','pointerleave'].forEach(ev => canvas.addEventListener(ev, () => drawing = false));
+$('#sigClear').addEventListener('click', () => { ctx.clearRect(0, 0, canvas.width, canvas.height); drawn = false; });
+document.querySelectorAll('#sigTabs button').forEach(b => b.addEventListener('click', () => {
+  sigMode = b.dataset.mode;
+  document.querySelectorAll('#sigTabs button').forEach(x => x.classList.toggle('active', x === b));
+  $('#sigDraw').style.display = sigMode === 'draw' ? '' : 'none';
+  $('#sigType').style.display = sigMode === 'type' ? '' : 'none';
+}));
+$('#sigTyped').addEventListener('input', e => $('#sigPreview').textContent = e.target.value);
+
+$('#submitBtn').addEventListener('click', () => {
+  const signed = sigMode === 'draw' ? drawn : $('#sigTyped').value.trim().length > 1;
+  const ok = $('#agreeCheck').checked && signed;
+  $('#sigErr').style.display = ok ? 'none' : 'block';
+  if (!ok) return;
+  const btn = $('#submitBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Submitting…';
+  setTimeout(() => {
+    const last4 = $('#ccnum').value.replace(/\D/g,'').slice(-4);
+    const fee = document.querySelector('input[name=fee]:checked').value;
+    const conf = 'GC-R-' + Math.floor(10000 + Math.random() * 89999);
+    const rec = { conf, date: CR.today(), skater: $('#skater').value.trim(), age: $('#age').value, parent: $('#parent').value.trim(), program: $('#program').value,
+      email: $('#email').value.trim(), phone: $('#phone').value.trim(), boot: boot.value || 'Fit at rink', fee, cardLast4: last4,
+      signature: sigMode === 'draw' ? canvas.toDataURL('image/png') : $('#sigTyped').value.trim(), sigMode };
+    const st = CR.loadState(); st.signups = st.signups || []; st.signups.unshift(rec); CR.saveState(st);
+    $('#confId').textContent = conf; $('#confEmail').textContent = rec.email; $('#confCard').textContent = last4;
+    $('#summary').innerHTML = '<dt>Skater</dt><dd>' + CR.esc(rec.skater) + (rec.age ? ' · age ' + CR.esc(rec.age) : '') + '</dd>'
+      + '<dt>Parent</dt><dd>' + CR.esc(rec.parent) + '</dd><dt>Program</dt><dd>' + CR.esc(rec.program) + '</dd>'
+      + '<dt>Boot size</dt><dd>' + CR.esc(rec.boot) + '</dd><dt>Rental fee</dt><dd>$' + rec.fee + ' (example)</dd>'
+      + '<dt>Deposit</dt><dd>Card on file ···· ' + last4 + ' · $200 authorization, not charged</dd>'
+      + '<dt>Agreement</dt><dd>E-signed ' + CR.fmtDate(rec.date) + '</dd>';
+    show(4);
+  }, 900);
+});
+</script>
+</body>
+</html>

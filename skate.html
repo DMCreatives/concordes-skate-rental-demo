@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f2486">
+<title>Skate Record · Concordes Skate Rental Demo</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main"></main>
+<div id="site-footer"></div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<script src="app.js"></script>
+<script>
+CR.mountHeader('skate.html?id=GC-SK-027');
+const esc = CR.esc;
+const params = new URLSearchParams(location.search);
+const id = (params.get('id') || 'GC-SK-027').trim().toUpperCase();
+const main = document.getElementById('main');
+const dlg = document.getElementById('dlg');
+
+function val(v){ return CR.isPlaceholder(v) ? esc(v || 'TBD') + ' <span class="placeholder-tag">placeholder · tap Edit</span>' : esc(v); }
+
+function render(){
+  const p = CR.getPair(id);
+  if (!p) { main.innerHTML = '<div class="card" style="text-align:center"><img src="assets/logo.png" width="80" height="80" alt=""><h1>Pair not found</h1><p class="muted">No skate pair with ID <b>' + esc(id) + '</b>.</p><a class="btn" href="index.html">Back to overview</a></div>'; return; }
+  // URL parameters let a printed QR carry size/brand to any phone
+  const size = params.get('size') || p.size;
+  const brand = params.get('brand') || p.brand;
+  const r = p.renter;
+  document.title = p.id + ' · Concordes Skate Record';
+  main.innerHTML =
+    '<div class="card pair-hero ' + (r && /Rowan/.test(r.name) ? 'rowan' : '') + '">'
+    + '<img class="logo-badge" src="assets/logo.png" alt="Gloucester Concordes logo" width="512" height="512">'
+    + '<div style="flex:1;min-width:200px"><div class="muted small">Gloucester Concordes · Club skate pair · Season ' + CR.SEASON + '</div><div class="row" style="gap:10px"><span class="pill-id mono">' + p.id + '</span><span class="badge ' + p.status + '">' + CR.statusLabel(p.status) + '</span></div>'
+    + '<div class="small">Size <b>' + val(size) + '</b> · Brand <b>' + val(brand) + '</b> · ' + esc(p.condition) + '</div></div>'
+    + '<button class="btn ghost sm no-print" id="editBtn">✏️ Edit size / brand</button></div>'
+
+    + '<div class="grid side">'
+    + '<div>'
+    + '<section class="card"><h2>Current rental</h2>' + (r
+        ? '<dl class="kv"><dt>Skater</dt><dd>' + esc(r.name) + (r.age ? ' · age ' + esc(r.age) : '') + '</dd>' + (r.parent ? '<dt>Contact</dt><dd>' + esc(r.parent) + '</dd>' : '') + '<dt>Checked out</dt><dd>' + CR.fmtDate(p.checkedOut) + '</dd><dt>Return due</dt><dd>' + CR.fmtDate(p.due) + (p.status === 'overdue' ? ' <span class="badge overdue">Overdue</span>' : '') + '</dd><dt>Deposit</dt><dd>' + esc(p.deposit || '—') + ' · $200 authorization, not charged</dd></dl>'
+        : '<p class="muted">Not currently assigned.' + (p.lastRenter ? ' Last rented by ' + esc(p.lastRenter.name) + '.' : '') + '</p>')
+    + '<dl class="kv" style="margin-top:8px"><dt>Model</dt><dd>' + esc(p.model || '—') + '</dd></dl></section>'
+    + '<section class="card"><h2>Condition history</h2><ul class="timeline">' + (p.history || []).map(h => '<li class="' + (/damage/i.test(h.type) ? 'damage' : '') + '"><div class="when">' + CR.fmtDate(h.date) + (h.by ? ' · ' + esc(h.by) : '') + '</div><b>' + esc(h.type) + '</b><div class="small">' + esc(h.note) + '</div>' + (h.photo ? '<img src="' + h.photo + '" alt="Condition photo">' : '') + '</li>').join('') + '</ul></section>'
+    + '</div>'
+    + '<div>'
+    + '<section class="card no-print"><h2>Admin</h2><div class="grid" style="gap:8px">'
+    + ((p.status === 'rented' || p.status === 'overdue') ? '<a class="btn ok block" href="admin.html?action=checkin&id=' + p.id + '">✅ Check in</a><a class="btn danger block" href="admin.html?action=damage&id=' + p.id + '">⚠️ Report damage</a>' : '')
+    + (p.status === 'available' ? '<a class="btn block" href="admin.html?action=checkout&id=' + p.id + '">Check out to a skater</a>' : '')
+    + (p.status === 'repair' ? '<a class="btn ok block" href="admin.html?action=repaired&id=' + p.id + '">Mark repaired</a>' : '')
+    + '<a class="btn ghost block" href="qr.html?id=' + p.id + '">🔳 QR sticker for this pair</a></div></section>'
+    + '<section class="card no-print"><h2>Parent</h2><p class="muted small">Something wrong with the skates? Loose blade, broken buckle, wrong size?</p><button class="btn secondary block" id="problemBtn">Report a problem</button></section>'
+    + '<section class="card"><div class="row"><img src="assets/wordmark.png" alt="Gloucester Concordes" style="width:150px"><div class="muted small">Bob MacQuarrie Recreation Complex<br>1490 Youville Dr, Orléans</div></div></section>'
+    + '</div></div>';
+
+  document.getElementById('editBtn').addEventListener('click', () => openEdit(p, size, brand));
+  document.getElementById('problemBtn').addEventListener('click', () => openProblem(p));
+}
+
+function openDlg(html){ document.getElementById('dlgBody').innerHTML = html; if (!dlg.open) dlg.showModal(); const c = dlg.querySelector('[data-close]'); if (c) c.addEventListener('click', () => dlg.close()); }
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+function openEdit(p, size, brand){
+  openDlg('<h2>Edit ' + p.id + '</h2><div class="fields two"><div><label>Size</label><input type="text" id="eSize" value="' + (CR.isPlaceholder(size) ? '' : esc(size)) + '" placeholder="e.g. 33"></div><div><label>Brand</label><input type="text" id="eBrand" value="' + (CR.isPlaceholder(brand) ? '' : esc(brand)) + '" placeholder="e.g. Bont"></div></div><label>Condition</label><select id="eCond">' + ['Good','Fair','Needs repair'].map(c => '<option' + (c === p.condition ? ' selected' : '') + '>' + c + '</option>').join('') + '</select><div class="hint">Saving updates this page\'s link too, so you can share or re-print a QR with the new size and brand.</div><div class="row between" style="margin-top:14px"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="eSave">Save</button></div>');
+  document.getElementById('eSave').addEventListener('click', () => {
+    const s = document.getElementById('eSize').value.trim() || 'TBD';
+    const b = document.getElementById('eBrand').value.trim() || 'TBD';
+    CR.updatePair(p.id, x => { x.size = s; x.brand = b; x.condition = document.getElementById('eCond').value; if (!CR.isPlaceholder(s) && !CR.isPlaceholder(b)) x.placeholder = false; });
+    const u = new URL(location.href); u.searchParams.set('id', p.id);
+    if (CR.isPlaceholder(s)) u.searchParams.delete('size'); else u.searchParams.set('size', s);
+    if (CR.isPlaceholder(b)) u.searchParams.delete('brand'); else u.searchParams.set('brand', b);
+    history.replaceState(null, '', u);
+    params.set('size', s); params.set('brand', b);
+    if (CR.isPlaceholder(s)) params.delete('size'); if (CR.isPlaceholder(b)) params.delete('brand');
+    dlg.close(); CR.toast('Saved'); render();
+  });
+}
+let probPhoto = null;
+function openProblem(p){
+  probPhoto = null;
+  openDlg('<h2>Report a problem</h2><div class="muted small">' + p.id + '</div><label>What\'s wrong?</label><select id="pType"><option>Loose or damaged blade</option><option>Broken buckle or strap</option><option>Doesn\'t fit / wrong size</option><option>Other</option></select><label>Details</label><textarea id="pNote" rows="3"></textarea><label>Photo (optional)</label><input type="file" id="pPhoto" accept="image/*" capture="environment"><div id="pPrev" class="photo-grid" style="margin-top:8px"></div><div class="row between" style="margin-top:14px"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="pSend">Send report</button></div>');
+  document.getElementById('pPhoto').addEventListener('change', async e => { if (e.target.files[0]) { probPhoto = await CR.fileToDataUrl(e.target.files[0]); document.getElementById('pPrev').innerHTML = '<figure><img src="' + probPhoto + '" alt=""></figure>'; } });
+  document.getElementById('pSend').addEventListener('click', () => {
+    CR.updatePair(p.id, x => x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Problem reported by parent', note: document.getElementById('pType').value + '. ' + document.getElementById('pNote').value.trim(), photo: probPhoto, by: 'Parent' }));
+    openDlg('<div style="text-align:center"><div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks, report logged</h2><p class="muted">The rental desk would be notified (demo). It now appears in this pair\'s condition history.</p><button class="btn" data-close>Done</button></div>');
+    render();
+  });
+}
+render();
+</script>
+</body>
+</html>
