@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f2486">
+<meta name="theme-color" content="#1e2349">
 <title>QR Generator · Concordes Skate Rental Demo</title>
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/concordes-logo-badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -65,7 +65,7 @@
 <script>
 CR.mountHeader('qr.html');
 const $ = s => document.querySelector(s);
-const logo = new Image(); logo.src = 'assets/logo.png';
+const logo = new Image(); logo.src = 'assets/concordes-logo.png';
 let current = { id: 'GC-SK-027', url: '', canvas: null };
 
 function makeQR(text){
@@ -81,7 +81,7 @@ function drawQR(canvas, text, px){
   canvas.width = canvas.height = cell * total;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#1d1a2b';
+  ctx.fillStyle = '#141733';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
   return canvas;
 }
@@ -115,30 +115,25 @@ function stickerCanvas(inches){
   const x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   const m = W * 0.035;
-  x.strokeStyle = '#6835aa'; x.lineWidth = W * 0.022;
+  x.strokeStyle = '#1e2349'; x.lineWidth = W * 0.022;
   roundRect(x, m, m, W - 2 * m, H - 2 * m, W * 0.08); x.stroke();
-  // header: logo + club name
-  const logoS = W * 0.15, top = H * 0.06;
-  x.fillStyle = '#2f1354'; x.textBaseline = 'middle';
-  x.font = '800 ' + Math.round(W * 0.062) + 'px "Plus Jakarta Sans", Arial, sans-serif';
-  const t1 = 'GLOUCESTER', t2 = 'CONCORDES';
-  const tw = Math.max(x.measureText(t1).width, x.measureText(t2).width);
-  const gx = (W - (logoS + W * 0.03 + tw)) / 2;
-  if (logo.complete && logo.naturalWidth) x.drawImage(logo, gx, top, logoS, logoS);
-  x.textAlign = 'left';
-  x.fillText(t1, gx + logoS + W * 0.03, top + logoS * 0.32);
-  x.fillText(t2, gx + logoS + W * 0.03, top + logoS * 0.74);
-  // QR
-  const qs = W * 0.56, qy = top + logoS + H * 0.025;
+  // header: club logo (already contains GLOUCESTER / CONCORDES)
+  const logoH = H * 0.21, top = H * 0.055;
+  if (logo.complete && logo.naturalWidth) {
+    const logoW = logoH * logo.naturalWidth / logo.naturalHeight;
+    x.drawImage(logo, (W - logoW) / 2, top, logoW, logoH);
+  }
+  // QR (dark on white, high contrast)
+  const qs = W * 0.52, qy = top + logoH + H * 0.02;
   const q = drawQR(document.createElement('canvas'), current.url, 600);
   x.imageSmoothingEnabled = false;
   x.drawImage(q, (W - qs) / 2, qy, qs, qs);
   // id + size
-  x.textAlign = 'center'; x.fillStyle = '#2f1354';
+  x.textAlign = 'center'; x.fillStyle = '#1e2349';
   x.font = '800 ' + Math.round(W * 0.085) + 'px "Plus Jakarta Sans", Arial, sans-serif';
   const size = $('#qSize').value.trim();
   x.fillText(current.id + (size ? '  ·  ' + size : ''), W / 2, qy + qs + H * 0.055);
-  x.fillStyle = '#6835aa';
+  x.fillStyle = '#0e8ea6';
   x.font = '700 ' + Math.round(W * 0.052) + 'px Inter, Arial, sans-serif';
   x.fillText('SCAN ME', W / 2, qy + qs + H * 0.115);
   return c;

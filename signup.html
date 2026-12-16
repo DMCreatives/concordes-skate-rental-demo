@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f2486">
+<meta name="theme-color" content="#1e2349">
 <title>Parent Sign-up · Concordes Skate Rental Demo</title>
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/concordes-logo-badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -38,11 +38,7 @@
       <div><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please enter an email.</div></div>
       <div><label for="phone">Mobile (for reminders)</label><input type="tel" id="phone" autocomplete="tel" placeholder="613-555-0123"></div>
     </div>
-    <h3 style="margin-top:18px">Size</h3>
-    <div class="fields two">
-      <div><label for="foot">Foot length (cm)</label><input type="number" id="foot" step="0.1" inputmode="decimal" placeholder="e.g. 21.5"><div class="hint">Measure heel to longest toe. Used to suggest a boot size.</div></div>
-      <div><label for="boot">Boot size</label><select id="boot"><option value="">Not sure — fit at the rink</option></select></div>
-    </div>
+    <div class="callout info" style="margin-top:18px">📏 <b>No need to choose a size.</b> Your skater will be sized at the season skate fitting. The rental desk assigns the right pair there.</div>
     <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" class="btn" data-next>Continue →</button></div>
   </section>
 
@@ -50,8 +46,8 @@
   <section class="card panel" data-step="1">
     <h2>Rental fee</h2>
     <p class="muted small">Example values based on the club's published 2024–25 newsletter (free for new skaters' first season, $120 for returning members). The club sets the real amounts.</p>
-    <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="120" checked style="accent-color:var(--purple)"> Returning member · season rental</span><b>$120 <span class="placeholder-tag">example</span></b></label>
-    <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="0" style="accent-color:var(--purple)"> New skater · first season free</span><b>$0 <span class="placeholder-tag">example</span></b></label>
+    <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="120" checked style="accent-color:var(--brand)"> Returning member · season rental</span><b>$120 <span class="placeholder-tag">example</span></b></label>
+    <label class="fee-box" style="cursor:pointer"><span><input type="radio" name="fee" value="0" style="accent-color:var(--brand)"> New skater · first season free</span><b>$0 <span class="placeholder-tag">example</span></b></label>
     <div class="fee-box total"><span><b>Due today</b><div class="muted small">Rental fee only. The deposit is <u>not</u> charged.</div></span><b id="dueToday" style="font-size:1.3rem">$120</b></div>
     <div class="callout info">💳 In a real system the rental fee would be paid online here (or stay in ICEREG, where program and rental fees are already paid by card). <b>Demo: no payment is taken.</b></div>
     <div class="row between" style="margin-top:14px"><button type="button" class="btn ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Continue to deposit →</button></div>
@@ -128,14 +124,6 @@ let step = 0;
 const panels = [...document.querySelectorAll('.panel')];
 const steps = [...document.querySelectorAll('#steps .s')];
 
-// boot sizes
-const boot = $('#boot');
-for (let s = 28; s <= 45; s++) boot.insertAdjacentHTML('beforeend', '<option>' + s + '</option>');
-$('#foot').addEventListener('input', e => {
-  const cm = parseFloat(e.target.value);
-  if (cm > 10 && cm < 35) { const est = Math.round(cm * 1.5); if (est >= 28 && est <= 45) boot.value = String(est); }
-});
-
 function show(n){
   step = n;
   panels.forEach(p => p.classList.toggle('active', +p.dataset.step === n));
@@ -177,7 +165,7 @@ function sizeCanvas(){
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const data = drawn ? canvas.toDataURL() : null;
   canvas.width = r.width * dpr; canvas.height = r.height * dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1d2a6b';
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1e2349';
   if (data) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = data; }
 }
 window.addEventListener('resize', () => { if (step === 3) sizeCanvas(); });
@@ -206,13 +194,13 @@ $('#submitBtn').addEventListener('click', () => {
     const fee = document.querySelector('input[name=fee]:checked').value;
     const conf = 'GC-R-' + Math.floor(10000 + Math.random() * 89999);
     const rec = { conf, date: CR.today(), skater: $('#skater').value.trim(), age: $('#age').value, parent: $('#parent').value.trim(), program: $('#program').value,
-      email: $('#email').value.trim(), phone: $('#phone').value.trim(), boot: boot.value || 'Fit at rink', fee, cardLast4: last4,
+      email: $('#email').value.trim(), phone: $('#phone').value.trim(), boot: 'Assigned at season skate fitting', fee, cardLast4: last4,
       signature: sigMode === 'draw' ? canvas.toDataURL('image/png') : $('#sigTyped').value.trim(), sigMode };
     const st = CR.loadState(); st.signups = st.signups || []; st.signups.unshift(rec); CR.saveState(st);
     $('#confId').textContent = conf; $('#confEmail').textContent = rec.email; $('#confCard').textContent = last4;
     $('#summary').innerHTML = '<dt>Skater</dt><dd>' + CR.esc(rec.skater) + (rec.age ? ' · age ' + CR.esc(rec.age) : '') + '</dd>'
       + '<dt>Parent</dt><dd>' + CR.esc(rec.parent) + '</dd><dt>Program</dt><dd>' + CR.esc(rec.program) + '</dd>'
-      + '<dt>Boot size</dt><dd>' + CR.esc(rec.boot) + '</dd><dt>Rental fee</dt><dd>$' + rec.fee + ' (example)</dd>'
+      + '<dt>Size</dt><dd>Assigned at the season skate fitting</dd><dt>Rental fee</dt><dd>$' + rec.fee + ' (example)</dd>'
       + '<dt>Deposit</dt><dd>Card on file ···· ' + last4 + ' · $200 authorization, not charged</dd>'
       + '<dt>Agreement</dt><dd>E-signed ' + CR.fmtDate(rec.date) + '</dd>';
     show(4);

@@ -1,25 +1,25 @@
 /* Shared demo data + helpers. All data is example data stored in the browser (localStorage). */
 (function(){
-  const KEY = 'concordes-rental-demo-v1';
+  const KEY = 'concordes-rental-demo-v2';
   const SEASON = '2026–27';
 
   // Placeholder skate photos drawn as SVG (no real photos in the demo).
   function skateSvg(boot, blade, label, mark){
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">'
       + '<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + boot + '"/><stop offset="1" stop-color="#f3ddcd"/></linearGradient></defs>'
-      + '<rect width="320" height="240" fill="#f3f0fb"/>'
+      + '<rect width="320" height="240" fill="#eef4f8"/>'
       + '<rect y="200" width="320" height="40" fill="#dff2ff"/>'
-      + '<path d="M4 214 h40 M60 226 h30 M120 212 h44 M200 224 h36 M262 214 h40" stroke="#6835aa" stroke-width="3" opacity=".25" stroke-linecap="round"/>'
-      + '<path d="M92 44 q-2 -14 14 -14 h44 q12 0 13 12 l3 30 q2 22 14 34 q22 20 52 26 q20 4 20 20 v12 H84 q-6 -40 0 -80 z" fill="url(#b)" stroke="#2a2233" stroke-width="3.5" stroke-linejoin="round"/>'
-      + '<path d="M104 50 q22 -6 44 0 l1 40 q-24 6 -46 0 z" fill="#49e2f2" stroke="#2a2233" stroke-width="2.5"/>'
-      + '<path d="M86 150 q80 8 156 4 v12 q-78 4 -156 -4 z" fill="#6f6a78" stroke="#2a2233" stroke-width="3"/>'
-      + '<rect x="104" y="166" width="12" height="16" rx="3" fill="#ffffff" stroke="#2a2233" stroke-width="2.5"/>'
-      + '<rect x="214" y="166" width="12" height="16" rx="3" fill="#ffffff" stroke="#2a2233" stroke-width="2.5"/>'
-      + '<path d="M70 184 h196 q6 0 6 5 t-6 5 H70 q-6 0 -6 -5 t6 -5 z" fill="#ffffff" stroke="#2a2233" stroke-width="3"/>'
+      + '<path d="M4 214 h40 M60 226 h30 M120 212 h44 M200 224 h36 M262 214 h40" stroke="#1e2349" stroke-width="3" opacity=".25" stroke-linecap="round"/>'
+      + '<path d="M92 44 q-2 -14 14 -14 h44 q12 0 13 12 l3 30 q2 22 14 34 q22 20 52 26 q20 4 20 20 v12 H84 q-6 -40 0 -80 z" fill="url(#b)" stroke="#1e2349" stroke-width="3.5" stroke-linejoin="round"/>'
+      + '<path d="M104 50 q22 -6 44 0 l1 40 q-24 6 -46 0 z" fill="#3baabb" stroke="#1e2349" stroke-width="2.5"/>'
+      + '<path d="M86 150 q80 8 156 4 v12 q-78 4 -156 -4 z" fill="#6f6a78" stroke="#1e2349" stroke-width="3"/>'
+      + '<rect x="104" y="166" width="12" height="16" rx="3" fill="#ffffff" stroke="#1e2349" stroke-width="2.5"/>'
+      + '<rect x="214" y="166" width="12" height="16" rx="3" fill="#ffffff" stroke="#1e2349" stroke-width="2.5"/>'
+      + '<path d="M70 184 h196 q6 0 6 5 t-6 5 H70 q-6 0 -6 -5 t6 -5 z" fill="#ffffff" stroke="#1e2349" stroke-width="3"/>'
       + (mark === 'wear' ? '<path d="M222 128 l8 6 M228 124 l8 6" stroke="#9a5a00" stroke-width="3" stroke-linecap="round"/>' : '')
       + (mark === 'scratch' ? '<path d="M110 112 l14 18 M118 110 l12 16" stroke="#9a5a00" stroke-width="3" stroke-linecap="round"/>' : '')
       + (mark === 'damage' ? '<path d="M150 183 l6 11 l6 -11" fill="#c4222d"/><circle cx="170" cy="130" r="16" fill="none" stroke="#c4222d" stroke-width="3.5"/><path d="M163 123 l14 14 M177 123 l-14 14" stroke="#c4222d" stroke-width="3.5" stroke-linecap="round"/>' : '')
-      + (label ? '<g><rect x="70" y="206" width="180" height="24" rx="12" fill="#ffffff" opacity=".9"/><text x="160" y="223" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#4f2486">' + label + '</text></g>' : '')
+      + (label ? '<g><rect x="70" y="206" width="180" height="24" rx="12" fill="#ffffff" opacity=".9"/><text x="160" y="223" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1e2349">' + label + '</text></g>' : '')
       + '</svg>';
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
@@ -45,8 +45,8 @@
     { id:'GC-SK-010', size:'38', brand:'Bont', model:'Short Track (club fleet)', condition:'Good', status:'available', renter:null, checkedOut:null, due:null, deposit:null, history:[ev('2026-09-08','Inspection','Ready for rental.',PHOTOS.good)] },
     { id:'GC-SK-011', size:'32', brand:'Viking', model:'Short Track (club fleet)', condition:'Good', status:'rented', renter:{name:'Zoé Pelletier (example)', age:9, parent:'Parent: D. Pelletier'}, checkedOut:'2026-09-14', due:'2027-03-28', deposit:'Card on file', history:[ev('2026-09-14','Checked out','Assigned at skate fitting night.',PHOTOS.good)] },
     { id:'GC-SK-012', size:'34', brand:'Evo', model:'Short Track (club fleet)', condition:'Good', status:'available', renter:null, checkedOut:null, due:null, deposit:null, history:[ev('2026-09-08','Inspection','Ready for rental.',PHOTOS.good)] },
-    // Rowan's example pair. Size and brand are PLACEHOLDERS — edit them in the app.
-    { id:'GC-SK-027', size:'TBD', brand:'TBD', model:'Club rental pair', condition:'Good', status:'rented', placeholder:true,
+    // Rowan's example pair. Size 35; brand TBC (to be confirmed) — editable in the app.
+    { id:'GC-SK-027', size:'35', brand:'TBC', model:'Club rental pair', condition:'Good', status:'rented', placeholder:true,
       renter:{name:'Rowan McDonell', age:9, parent:'Parent: Darcy McDonell'}, checkedOut:'2026-09-14', due:'2027-03-28', deposit:'Card on file',
       history:[ev('2026-09-14','Checked out','Assigned to Rowan McDonell (age 9) for the 2026–27 season. Condition photo taken at pickup.',PHOTOS.good), ev('2026-09-08','Inspection','Blades checked and sharpened before the season.',PHOTOS.good)] },
     { id:'GC-SK-013', size:'35', brand:'Maple', model:'Short Track (club fleet)', condition:'Good', status:'rented', renter:{name:'Olivier Fortin (example)', age:11, parent:'Parent: C. Fortin'}, checkedOut:'2026-09-15', due:'2027-03-28', deposit:'Card on file', history:[ev('2026-09-15','Checked out','Assigned at skate fitting night.',PHOTOS.good)] },
@@ -83,7 +83,7 @@
   function fmtDate(d){ if(!d) return '—'; const dt = new Date(d + 'T12:00:00'); return isNaN(dt) ? d : dt.toLocaleDateString('en-CA', { year:'numeric', month:'short', day:'numeric' }); }
   function today(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function statusLabel(s){ return ({available:'Available', rented:'Rented', overdue:'Overdue', repair:'Repair'})[s] || s; }
-  function isPlaceholder(v){ return !v || /^tbd$/i.test(String(v).trim()); }
+  function isPlaceholder(v){ return !v || /^tb[cd]$/i.test(String(v).trim()); }
 
   let toastTimer;
   function toast(msg){
@@ -115,7 +115,7 @@
   function header(active){
     const links = [['index.html','Overview'],['signup.html','Parent sign-up'],['admin.html','Admin'],['qr.html','QR generator'],['skate.html?id=GC-SK-027',"Rowan's skates"]];
     return '<div class="demo-banner">🧪 <b>DEMO</b> · Gloucester Concordes skate rental concept · example data only · no real payments or messages</div>'
-      + '<header class="top"><div class="top-in"><a class="brand" href="index.html"><img src="assets/logo.png" alt="Gloucester Concordes logo"><span>Gloucester Concordes<small>Skate Rental · ' + SEASON + '</small></span></a>'
+      + '<header class="top"><div class="top-in"><a class="brand" href="index.html"><img class="brand-logo" src="assets/concordes-wordmark-badge.png" alt="Gloucester Concordes"><span class="brand-text">Skate Rental<small>Season ' + SEASON + '</small></span></a>'
       + '<nav class="main">' + links.map(l => '<a href="'+l[0]+'"'+(l[0]===active?' class="active"':'')+'>'+l[1]+'</a>').join('') + '</nav></div></header>';
   }
   function mountHeader(active){

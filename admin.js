@@ -16,13 +16,13 @@ function render(){
     ['Rented', count('rented') + count('overdue'), 'var(--info-bg)'],
     ['Available', count('available'), 'var(--ok-bg)'],
     ['Overdue', count('overdue'), 'var(--bad-bg)'],
-    ['Deposits on file', deposits, 'var(--purple-l)'],
+    ['Deposits on file', deposits, 'var(--accent-l)'],
   ].map(s => '<div class="stat" style="--c:' + s[2] + '"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join('');
 
   // signups
   const su = st.signups || [];
   $('#signupsCard').style.display = su.length ? '' : 'none';
-  $('#signups').innerHTML = su.map(r => '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>' + esc(r.skater) + '</b>' + (r.age ? ' · age ' + esc(r.age) : '') + '<div class="muted small">' + esc(r.parent) + ' · boot ' + esc(r.boot) + ' · fee $' + esc(r.fee) + ' · card ···· ' + esc(r.cardLast4) + ' · ' + esc(r.conf) + '</div></div><span class="badge rented">Awaiting fitting</span></div>').join('');
+  $('#signups').innerHTML = su.map((r, i) => '<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>' + esc(r.skater) + '</b>' + (r.age ? ' · age ' + esc(r.age) : '') + '<div class="muted small">' + esc(r.parent) + ' · ' + (r.assignedPair ? 'assigned <b>' + esc(r.assignedPair) + '</b>' : 'size assigned at fitting') + ' · fee $' + esc(r.fee) + ' · card ···· ' + esc(r.cardLast4) + ' · ' + esc(r.conf) + '</div></div>' + (r.assignedPair ? '<span class="badge available">Pair assigned</span>' : '<span class="badge rented">Awaiting fitting</span> <button class="btn sm" data-assign="' + i + '">Assign pair at fitting</button>') + '</div>').join('');
 
   // inventory
   const q = $('#search').value.trim().toLowerCase();
@@ -60,6 +60,7 @@ document.addEventListener('click', async e => {
     CR.updatePair(b.dataset.remind, p => { p.reminded = CR.today(); p.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Reminder sent', note: 'Return reminder emailed/texted to parent (demo — nothing sent).', by: 'Admin' }); });
     CR.toast('Reminder sent to parent (demo — no message actually sent)'); render(); return;
   }
+  if (b.dataset.assign !== undefined) { openAssign(Number(b.dataset.assign)); return; }
   if (b.dataset.act) openAction(b.dataset.act, b.dataset.id);
 });
 
@@ -122,3 +123,26 @@ function openAction(act, id){
 render();
 const params = new URLSearchParams(location.search);
 if (params.get('action') && params.get('id')) openAction(params.get('action'), params.get('id'));
+
+// Assign a pair to an online sign-up at the season skate fitting: admin picks the size, then an available pair of that size.
+function openAssign(i){
+  const st = CR.loadState(); const r = (st.signups || [])[i]; if (!r) return;
+  const avail = st.pairs.filter(p => p.status === 'available');
+  const sizes = [...new Set(avail.map(p => p.size))].sort((a, b) => Number(a) - Number(b));
+  openDlg('<h2>Assign pair at fitting</h2><div class="muted small" style="margin-bottom:8px">' + esc(r.skater) + (r.age ? ' · age ' + esc(r.age) : '') + ' · ' + esc(r.parent) + '</div>'
+    + '<div class="callout info small">The skater is sized at the season skate fitting. Choose the fitted size, then pick an available pair.</div>'
+    + (avail.length ? '<label>Fitted size</label><select id="asSize"><option value="">All sizes</option>' + sizes.map(z => '<option>' + esc(z) + '</option>').join('') + '</select><label>Available pair</label><select id="asPair"></select><div class="row between" style="margin-top:12px">' + closeBtn() + '<button class="btn" id="asSave">Assign &amp; check out</button></div>' : '<p>No pairs are available right now.</p><div class="row" style="justify-content:flex-end">' + closeBtn() + '</div>'));
+  if (!avail.length) return;
+  const fill = () => { const z = $('#asSize').value; $('#asPair').innerHTML = avail.filter(p => !z || p.size === z).map(p => '<option value="' + p.id + '">' + p.id + ' · size ' + esc(p.size) + ' · ' + esc(p.brand) + ' · ' + esc(p.condition) + '</option>').join(''); };
+  fill(); $('#asSize').addEventListener('change', fill);
+  $('#asSave').addEventListener('click', () => {
+    const id = $('#asPair').value; if (!id) { CR.toast('No pair available in that size'); return; }
+    const st2 = CR.loadState();
+    const p = st2.pairs.find(x => x.id === id);
+    p.status = 'rented'; p.renter = { name: r.skater, age: r.age, parent: 'Parent: ' + r.parent }; p.checkedOut = CR.today(); p.due = '2027-03-28'; p.deposit = 'Card on file' + (r.cardLast4 ? ' ···· ' + r.cardLast4 : '');
+    p.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Checked out', note: 'Sized at the season skate fitting and assigned to ' + r.skater + ' (online sign-up ' + r.conf + ').', photo: CR.PHOTOS ? CR.PHOTOS.good : null, by: 'Admin' });
+    st2.signups[i].assignedPair = id;
+    CR.saveState(st2);
+    dlg.close(); CR.toast(id + ' (size ' + p.size + ') assigned to ' + r.skater); render();
+  });
+}
