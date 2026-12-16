@@ -113,8 +113,8 @@
   }
 
   function header(active){
-    const links = [['index.html','Overview'],['signup.html','Parent sign-up'],['admin.html','Admin'],['qr.html','QR generator'],['skate.html?id=GC-SK-027',"Rowan's skates"]];
-    return '<div class="demo-banner">🧪 <b>DEMO</b> · Gloucester Concordes skate rental concept · example data only · no real payments or messages</div>'
+    const links = [['index.html','Overview'],['signup.html','Parent sign-up'],['admin.html','Admin'],['qr.html','QR generator'],['skate.html?id=GC-SK-027',"<span class=\"nav-long\">Rowan's skates</span><span class=\"nav-short\">Rowan's pair</span>"]];
+    return '<div class="demo-banner"><b>Demo</b> · Gloucester Concordes skate rental concept · example data</div>'
       + '<header class="top"><div class="top-in"><a class="brand" href="index.html"><img class="brand-logo" src="assets/concordes-wordmark-badge.png" alt="Gloucester Concordes"><span class="brand-text">Skate Rental<small>Season ' + SEASON + '</small></span></a>'
       + '<nav class="main">' + links.map(l => '<a href="'+l[0]+'"'+(l[0]===active?' class="active"':'')+'>'+l[1]+'</a>').join('') + '</nav></div></header>';
   }
@@ -122,7 +122,7 @@
     const el = document.getElementById('site-header');
     if (el) el.innerHTML = header(active);
     const f = document.getElementById('site-footer');
-    if (f) f.innerHTML = '<div class="footer">Demo prototype for the Gloucester Concordes Speed Skating Club · Built ' + 'Dec 2026' + ' · All names marked “example”, sizes, fees and photos are illustrative. Data stays in this browser only. <a href="#" id="reset-demo">Reset demo data</a></div>';
+    if (f) f.innerHTML = '<div class="footer">Demo for the Gloucester Concordes Speed Skating Club · December 2026 · Names marked “example”, sizes, fees and photos are illustrative. Data stays in this browser only. <a href="#" id="reset-demo">Reset demo data</a></div>';
     const r = document.getElementById('reset-demo');
     if (r) r.addEventListener('click', e => { e.preventDefault(); if (confirm('Reset all demo data on this device?')) { resetState(); location.reload(); } });
   }

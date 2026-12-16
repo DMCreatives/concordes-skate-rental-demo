@@ -7,69 +7,69 @@
 <title>Skate Rental Demo · Gloucester Concordes</title>
 <meta name="description" content="Modern skate rental system concept for the Gloucester Concordes Speed Skating Club.">
 <link rel="icon" href="assets/concordes-logo-badge.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="site-header"></div>
 <main>
   <section class="hero">
-    <div class="hero-grid">
+    <div class="hero-in hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Gloucester Concordes · Skate Rental Program · 2026–27</span>
-        <h1>Skate rentals, without the cheque.</h1>
-        <p>A modern, digital way to rent club speed skates: online sign-up, a card kept on file instead of a $200 cheque, e-signed agreements, and a QR code on every pair.</p>
-        <div class="row" style="margin-top:18px">
-          <a class="btn ice" href="signup.html">Try the parent sign-up →</a>
-          <a class="btn secondary" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)" href="skate.html?id=GC-SK-027">See Rowan's skate record</a>
+        <h1>A simpler way to<br>run <span>skate rentals</span></h1>
+        <p>Built on how the program already works: sign-up, the season skate fitting, and end-of-season returns. Online sign-up, a card on file for the deposit, e-signed agreements and a QR code on every pair mean less admin time, no cheques to store or return, and easy tracking all season.</p>
+        <div class="row" style="margin-top:26px">
+          <a class="btn ice" href="signup.html">Try the parent sign-up <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn secondary" style="color:#fff;border-color:rgba(255,255,255,.55)" href="skate.html?id=GC-SK-027">See Rowan's skate record</a>
         </div>
       </div>
       <img class="hero-logo" src="assets/concordes-logo-badge.png" alt="Gloucester Concordes logo" width="955" height="723">
     </div>
   </section>
 
+  <div class="section-head"><h2>From fitting night to season's end</h2></div>
   <section class="compare">
-    <div class="card old">
-      <h2>Today <span class="muted small" style="font-weight:500">· unchanged for ~30 years</span></h2>
-      <ul class="clean">
-        <li>Paper forms at fitting night</li>
-        <li>A <b>$200 cheque</b> collected and stored for every rental, in case of damage or loss</li>
-        <li>Cheques handed back (or chased) at the end of the season</li>
-        <li>Paper lists to track which skater has which pair</li>
+    <div class="col">
+      <h3 style="margin-top:14px">How the program runs today</h3>
+      <div class="sub">The rental program families and volunteers know</div>
+      <ul>
+        <li><span>Sign-up and fitting at the start of the season</span></li>
+        <li><span>A $200 deposit cheque held in case of damage or loss</span></li>
+        <li><span>Deposit cheques returned at the end of the season</span></li>
+        <li><span>The rental desk keeps track of which skater has which pair</span></li>
       </ul>
     </div>
-    <div class="card new">
-      <h2>Proposed <span class="muted small" style="font-weight:500">· digital, same season</span></h2>
-      <ul class="clean">
-        <li>Parents sign up online (could sit alongside ICEREG registration)</li>
-        <li><b>Card on file</b> with signed authorization: $200 is only charged if skates are damaged or not returned</li>
-        <li>E-signed rental agreement, stored automatically</li>
-        <li>QR sticker on each pair → scan to see its record, check in/out, photo condition</li>
-        <li>Automatic reminders for overdue returns</li>
+    <div class="col new">
+      <h3 style="margin-top:14px">With the digital rental system</h3>
+      <div class="sub">The same steps, made easier to manage</div>
+      <ul>
+        <li><span>Parents sign up online, alongside or as part of registration</span></li>
+        <li><span>A <b>card on file</b> with signed authorization; the $200 is only charged if skates are damaged or not returned</span></li>
+        <li><span>Nothing to return at season's end; the authorization is simply released</span></li>
+        <li><span>A QR sticker on each pair: scan to see its record, check pairs in and out, and keep condition photos</span></li>
+        <li><span>Reminders for overdue returns go out automatically</span></li>
       </ul>
     </div>
   </section>
 
-  <h2 style="margin:22px 4px 12px">Demo screens</h2>
-  <section class="tiles">
-    <a class="tile" href="signup.html"><div class="ico">📝</div><h3>Parent sign-up</h3><div class="muted small">Skater info, rental fee, card on file for the deposit, e-signature.</div><span class="go">Open →</span></a>
-    <a class="tile" href="admin.html"><div class="ico">🗂️</div><h3>Admin dashboard</h3><div class="muted small">Inventory, check-out/in with photos, overdue reminders, damage charges.</div><span class="go">Open →</span></a>
-    <a class="tile" href="qr.html"><div class="ico">🔳</div><h3>QR generator</h3><div class="muted small">Make a QR sticker for any pair and download or print it.</div><span class="go">Open →</span></a>
-    <a class="tile" href="skate.html?id=GC-SK-027"><div class="ico">⛸️</div><h3>Skate record (scan)</h3><div class="muted small">What a phone sees after scanning the sticker on Rowan's skates.</div><span class="go">Open →</span></a>
+  <div class="section-head"><h2>Demo screens</h2></div>
+  <ol class="screens">
+    <li><a href="signup.html"><span class="ficon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="num">01</span><span><h3>Parent sign-up</h3><span class="desc">Skater info, rental fee, card on file for the deposit, e-signature.</span></span><span class="go">Open <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="admin.html"><span class="ficon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></span><span class="num">02</span><span><h3>Admin dashboard</h3><span class="desc">Inventory, fitting-day assignment, check-out/in with photos, overdue reminders, damage charges.</span></span><span class="go">Open <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="qr.html"><span class="ficon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M17 20h4M14 20h.01"/></svg></span><span class="num">03</span><span><h3>QR generator</h3><span class="desc">Make a QR sticker for any pair and download or print it.</span></span><span class="go">Open <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a href="skate.html?id=GC-SK-027"><span class="ficon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></span><span class="num">04</span><span><h3>Skate record</h3><span class="desc">What a phone shows after scanning the sticker on Rowan's skates.</span></span><span class="go">Open <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+  </ol>
+
+  <div class="section-head"><h2>How a season would flow</h2></div>
+  <section class="flow">
+    <div><span class="n">1</span><b>Sign up</b><div class="muted">The parent registers the rental, saves a card for the deposit authorization and signs online.</div></div>
+    <div><span class="n">2</span><b>Fit &amp; tag</b><div class="muted">At the season skate fitting, the skater is sized and the rental desk assigns a pair by scanning its QR, with a condition photo.</div></div>
+    <div><span class="n">3</span><b>Season</b><div class="muted">Size swaps and problems are logged by scanning the pair. Reminders go out automatically.</div></div>
+    <div><span class="n">4</span><b>Return</b><div class="muted">Scan, photograph and check in. No damage means the card is never charged; any damage is charged with photo evidence.</div></div>
   </section>
 
-  <section class="card" style="margin-top:18px">
-    <h2>How a season would flow</h2>
-    <div class="grid four">
-      <div><b>1 · Sign up</b><div class="muted small">Parent registers the rental, saves a card for the deposit authorization, signs online.</div></div>
-      <div><b>2 · Fit &amp; tag</b><div class="muted small">At fitting, the pair's QR is scanned and assigned to the skater, with a condition photo.</div></div>
-      <div><b>3 · Season</b><div class="muted small">Size swaps and problems are logged by scanning the pair. Reminders go out automatically.</div></div>
-      <div><b>4 · Return</b><div class="muted small">Scan, photo, check in. No damage → the card is never charged. Damage → charge with photo evidence.</div></div>
-    </div>
-  </section>
-
-  <section class="callout info"><b>About this demo:</b> everything here is example data stored only in your browser. No card is charged, no email or text is sent, and nothing is shared with the club's systems. Fees shown are example values.</section>
+  <div style="margin-top:36px"><p class="proto-note"><span class="proto-label">Prototype note</span>Everything on this site is example data stored only in your browser. No card is charged, no email or text is sent, and nothing is shared with the club's systems. Fees shown are example values.</p></div>
 </main>
 <div id="site-footer"></div>
 <script src="app.js"></script>

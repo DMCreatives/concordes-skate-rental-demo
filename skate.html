@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1e2349">
 <title>Skate Record · Concordes Skate Rental Demo</title>
 <link rel="icon" href="assets/concordes-logo-badge.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,6 +21,31 @@ CR.mountHeader('skate.html?id=GC-SK-027');
 const esc = CR.esc;
 const params = new URLSearchParams(location.search);
 const id = (params.get('id') || 'GC-SK-027').trim().toUpperCase();
+
+const NOTE = t => '<p class="proto-note"><span class="proto-label">Prototype note</span>' + t + '</p>';
+const adminView = params.get('view') === 'admin';
+const ROWAN_IMG = { hero: 'img/rowan/hero.jpg', left: 'img/rowan/left.jpg', right: 'img/rowan/right.jpg', d1: 'img/rowan/defect-1.jpg', d2: 'img/rowan/defect-2.jpg' };
+function adminGallery(p){
+  const marks = [
+    [40, 9, '1', 'Strap wear: velcro fraying'],
+    [30, 48, '2', 'Boot scuffing at toe'],
+  ];
+  const featured = '<figure class="featured"><div class="annot-img"><picture><source type="image/webp" srcset="img/rowan/hero-800.webp 800w, img/rowan/hero.webp 1600w" sizes="(min-width: 820px) 1080px, 100vw"><img src="' + ROWAN_IMG.hero + '" srcset="img/rowan/hero-800.jpg 800w, img/rowan/hero.jpg 1600w" sizes="(min-width: 820px) 1080px, 100vw" alt="Side view of one of Rowan\'s skates" width="1600" height="952"></picture>'
+    + marks.map(m => '<span class="mark" style="left:' + m[0] + '%;top:' + m[1] + '%" title="' + m[3] + '">' + m[2] + '</span>').join('') + '</div>'
+    + '<figcaption><b>Side view · photo on file</b><span class="when">Condition photo · GC-SK-027</span><ol class="mark-list">' + marks.map(m => '<li><span class="mark-n">' + m[2] + '</span>' + m[3] + '</li>').join('') + '</ol><span class="annot">Example annotations showing how existing wear can be documented at check-out.</span></figcaption></figure>';
+  const items = [
+    [ROWAN_IMG.left, 'Left skate', 'Photo to come', 'Full side view of the left boot and blade.'],
+    [ROWAN_IMG.right, 'Right skate', 'Photo to come', 'Full side view of the right boot and blade.'],
+    [ROWAN_IMG.d1, 'Close-up · detail 1', 'Photo to come', 'Close-up of a specific detail or area of wear.'],
+    [ROWAN_IMG.d2, 'Close-up · detail 2', 'Photo to come', 'Second close-up angle.'],
+  ];
+
+  return '<section class="card admin-gallery"><div class="row between"><h2 style="margin:0">Photo gallery · ' + p.id + '</h2><span class="badge demo plain">Admin view</span></div>'
+    + '<p class="muted small">Left and right skates plus close-ups of any details, kept as a permanent condition history.</p>'
+    + featured + '<div class="gallery">' + items.map(it => '<figure><img src="' + it[0] + '" alt="' + it[1] + '" loading="lazy"><figcaption><b>' + it[1] + '</b><span class="when">' + it[2] + '</span><span class="annot">' + it[3] + '</span></figcaption></figure>').join('') + '</div>'
+    + '<p class="proto-note"><span class="proto-label">Prototype note</span>The side-view photo is real; the other slots are placeholders until more photos are added. Parents see only the single pair photo.</p>'
+    + '<a class="btn ghost sm no-print" href="skate.html?id=' + p.id + '">See the parent view</a></section>';
+}
 const main = document.getElementById('main');
 const dlg = document.getElementById('dlg');
 
@@ -39,8 +64,10 @@ function render(){
     + '<img class="logo-badge" src="assets/concordes-logo-badge.png" alt="Gloucester Concordes logo" width="955" height="723">'
     + '<div style="flex:1;min-width:200px"><div class="muted small">Gloucester Concordes · Club skate pair · Season ' + CR.SEASON + '</div><div class="row" style="gap:10px"><span class="pill-id mono">' + p.id + '</span><span class="badge ' + p.status + '">' + CR.statusLabel(p.status) + '</span></div>'
     + '<div class="small">Size <b>' + val(size) + '</b> · Brand <b>' + val(brand) + '</b> · ' + esc(p.condition) + '</div></div>'
-    + '<button class="btn ghost sm no-print" id="editBtn">✏️ Edit size / brand</button></div>'
+    + '<button class="btn ghost sm no-print" id="editBtn">Edit size / brand</button></div>'
 
+    + (adminView || p.id !== 'GC-SK-027' ? '' : '<figure class="pair-photo"><picture><source type="image/webp" srcset="img/rowan/hero-800.webp 800w, img/rowan/hero.webp 1600w" sizes="(min-width: 820px) 1080px, 100vw"><img src="' + ROWAN_IMG.hero + '" srcset="img/rowan/hero-800.jpg 800w, img/rowan/hero.jpg 1600w" sizes="(min-width: 820px) 1080px, 100vw" alt="Rowan\'s skate: black short-track boot on its blade with blue blade guards" width="1600" height="952"></picture><figcaption>Pair ' + p.id + ' · photo on file</figcaption></figure>')
+    + (adminView && p.id === 'GC-SK-027' ? adminGallery(p) : '')
     + '<div class="grid side">'
     + '<div>'
     + '<section class="card"><h2>Current rental</h2>' + (r
@@ -51,10 +78,14 @@ function render(){
     + '</div>'
     + '<div>'
     + '<section class="card no-print"><h2>Admin</h2><div class="grid" style="gap:8px">'
-    + ((p.status === 'rented' || p.status === 'overdue') ? '<a class="btn ok block" href="admin.html?action=checkin&id=' + p.id + '">✅ Check in</a><a class="btn danger block" href="admin.html?action=damage&id=' + p.id + '">⚠️ Report damage</a>' : '')
+    + ((p.status === 'rented' || p.status === 'overdue') ? '<a class="btn ok block" href="admin.html?action=checkin&id=' + p.id + '">Check in</a><a class="btn danger block" href="admin.html?action=damage&id=' + p.id + '">Report damage</a>' : '')
     + (p.status === 'available' ? '<a class="btn block" href="admin.html?action=checkout&id=' + p.id + '">Check out to a skater</a>' : '')
     + (p.status === 'repair' ? '<a class="btn ok block" href="admin.html?action=repaired&id=' + p.id + '">Mark repaired</a>' : '')
-    + '<a class="btn ghost block" href="qr.html?id=' + p.id + '">🔳 QR sticker for this pair</a></div></section>'
+    + '<a class="btn ghost block" href="qr.html?id=' + p.id + '">QR sticker for this pair</a></div></section>'
+    + (adminView ? '' : '<section class="card no-print help-card"><h2>Help! My skates are damaged!</h2>'
+        + '<p class="small">Found damage or a problem that isn\'t listed in the condition history? Let the rental desk know early. Reporting it when you receive the skates keeps things fair, so you\'re not charged for damage that was already there.</p>'
+        + '<label class="btn secondary block" for="helpPhoto" style="cursor:pointer">Add a photo</label><input type="file" id="helpPhoto" accept="image/*" capture="environment" hidden><div id="helpPrev" class="photo-grid" style="margin-top:8px"></div>'
+        + '<button class="btn block" id="helpSubmit" style="margin-top:8px">Submit report</button><div id="helpMsg" hidden style="margin-top:10px">' + NOTE('This card is a preview for the presentation. It will be made functional later, so reports and photos will reach the rental desk and be added to the pair\'s condition history.') + '</div></section>')
     + '<section class="card no-print"><h2>Parent</h2><p class="muted small">Something wrong with the skates? Loose blade, broken buckle, wrong size?</p><button class="btn secondary block" id="problemBtn">Report a problem</button></section>'
     + '<section class="card"><div class="row"><img src="assets/concordes-logo.png" alt="Gloucester Concordes logo" style="width:140px;height:auto"><div class="muted small">Bob MacQuarrie Recreation Complex<br>1490 Youville Dr, Orléans</div></div></section>'
     + '</div></div>';
@@ -88,11 +119,15 @@ function openProblem(p){
   document.getElementById('pPhoto').addEventListener('change', async e => { if (e.target.files[0]) { probPhoto = await CR.fileToDataUrl(e.target.files[0]); document.getElementById('pPrev').innerHTML = '<figure><img src="' + probPhoto + '" alt=""></figure>'; } });
   document.getElementById('pSend').addEventListener('click', () => {
     CR.updatePair(p.id, x => x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Problem reported by parent', note: document.getElementById('pType').value + '. ' + document.getElementById('pNote').value.trim(), photo: probPhoto, by: 'Parent' }));
-    openDlg('<div style="text-align:center"><div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks, report logged</h2><p class="muted">The rental desk would be notified (demo). It now appears in this pair\'s condition history.</p><button class="btn" data-close>Done</button></div>');
+    openDlg('<div style="text-align:center"><div class="success-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks, report logged</h2><p class="muted">It now appears in this pair\'s condition history.<p class="proto-note"><span class="proto-label">Prototype note</span>In the finished system the rental desk would be notified.</p></p><button class="btn" data-close>Done</button></div>');
     render();
   });
 }
 render();
+const hp = document.getElementById('helpPhoto');
+if (hp) hp.addEventListener('change', async e => { if (e.target.files[0]) { const d = await CR.fileToDataUrl(e.target.files[0]); document.getElementById('helpPrev').innerHTML = '<figure><img src="' + d + '" alt="Selected photo"></figure>'; } });
+const hs = document.getElementById('helpSubmit');
+if (hs) hs.addEventListener('click', () => { document.getElementById('helpMsg').hidden = false; });
 </script>
 </body>
 </html>

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1e2349">
 <title>QR Generator · Concordes Skate Rental Demo</title>
 <link rel="icon" href="assets/concordes-logo-badge.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style>
 .print-sheet{display:none}
@@ -22,7 +22,7 @@
 <body>
 <div id="site-header"></div>
 <main>
-  <div class="row between" style="margin-bottom:12px">
+  <div class="page-head">
     <div><h1 style="margin:0">QR sticker generator</h1><div class="muted small">Each sticker opens that pair's record when scanned with any phone camera.</div></div>
   </div>
   <div class="grid side">
@@ -36,8 +36,8 @@
         <div><label for="qSize">Size on sticker / link</label><input type="text" id="qSize"></div>
         <div><label for="qBrand">Brand</label><input type="text" id="qBrand"></div>
       </div>
-      <div class="hint">Size and brand are added to the QR link, so a freshly scanned phone shows them even if they were edited on another device.</div>
-      <label class="check"><input type="checkbox" id="includeSB" checked><span>Include size &amp; brand in the QR link</span></label>
+      <p class="proto-note"><span class="proto-label">Prototype note</span>If ticked, size and brand are added to the QR link, so a freshly scanned phone shows them even if they were edited on another device. The printed stickers for Rowan use the plain link.</p>
+      <label class="check"><input type="checkbox" id="includeSB"><span>Include size &amp; brand in the QR link</span></label>
       <label>Sticker sizes to print</label>
       <div class="row"><label class="check" style="margin:0"><input type="checkbox" class="sz" value="1.5" checked><span>1.5 in</span></label><label class="check" style="margin:0"><input type="checkbox" class="sz" value="2" checked><span>2 in</span></label><label class="check" style="margin:0"><input type="checkbox" class="sz" value="2.5"><span>2.5 in</span></label></div>
     </section>
@@ -46,14 +46,14 @@
       <div class="qr-box"><canvas id="qr"></canvas></div>
       <div class="small muted" style="word-break:break-all" id="urlText"></div>
       <div class="row no-print" style="justify-content:center;margin-top:12px">
-        <button class="btn" id="dlPng">⬇ Download PNG</button>
+        <button class="btn" id="dlPng">Download PNG</button>
         <a class="btn secondary" id="openRec" target="_blank" rel="noopener">Open record page</a>
       </div>
     </section>
   </div>
 
   <section class="card">
-    <div class="row between"><h2 style="margin:0">3 · Print-ready stickers</h2><div class="row no-print"><button class="btn secondary" id="dlSticker">⬇ Sticker PNG</button><button class="btn" id="printBtn">🖨 Print sheet</button></div></div>
+    <div class="row between"><h2 style="margin:0">3 · Print-ready stickers</h2><div class="row no-print"><button class="btn secondary" id="dlSticker">Download sticker PNG</button><button class="btn" id="printBtn">Print sheet</button></div></div>
     <p class="muted small">Print on weatherproof / laminated label stock and stick to the boot or blade holder.</p>
     <div class="sticker-preview" id="preview"></div>
   </section>
