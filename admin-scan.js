@@ -20,6 +20,12 @@
   }
   function openScanned(id){
     const p = CR.getPair(id);
+    if (expectId) {
+      if (id !== expectId) { CR.toast('That sticker is ' + id + ', not ' + expectId); return; }
+      if (p.status === 'awaiting') { CR.updatePair(id, x => { x.handover = 'scanned'; x.handoverAt = CR.today(); x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Parent scan', note: 'Sticker scanned at handover.', by: 'Parent' }); }); render(); }
+      openHandover(id); return;
+    }
+    if (p.status === 'awaiting') { openHandover(id); return; }
     if (p.status === 'rented' || p.status === 'overdue') { openAction('checkin', id); return; }
     openAction(p.status === 'available' ? 'checkout' : 'repaired', id);
   }
@@ -46,9 +52,11 @@
     const m = document.getElementById('scanMsg'); if (m && msg) m.textContent = msg;
     const inp = document.getElementById('scanManual'); if (inp) inp.focus();
   }
-  async function openScan(){
+  let expectId = null;
+  async function openScan(expect){
+    expectId = typeof expect === 'string' ? expect : null;
     done = false;
-    openDlg('<h2>Scan skates</h2><p class="small muted">Point the camera at the QR sticker on the skates. The pair opens straight into check-in.</p>'
+    openDlg('<h2>' + (expectId ? 'Scan sticker · ' + expectId : 'Scan skates') + '</h2>' + '<p class="small muted">Point the camera at the QR sticker on the skates. The pair opens straight into check-in.</p>'
       + '<div class="scan-view"><video id="scanVideo" playsinline muted autoplay></video><div class="scan-frame" aria-hidden="true"></div></div>'
       + '<p class="small" id="scanMsg" role="status">Starting camera…</p>'
       + '<label for="scanManual">Or enter pair ID</label><div class="row"><input type="text" id="scanManual" placeholder="e.g. GC-SK-027" autocapitalize="characters" style="flex:1"><button type="button" class="btn" id="scanGo">Open</button></div>'

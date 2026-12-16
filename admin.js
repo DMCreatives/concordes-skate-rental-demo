@@ -46,6 +46,7 @@ function actions(p){
   let h = '';
   if (p.status === 'available') h += '<button class="btn sm" data-act="checkout" data-id="' + p.id + '">Check out</button> ';
   if (p.status === 'rented' || p.status === 'overdue') h += '<button class="btn sm ok" data-act="checkin" data-id="' + p.id + '">Check in</button> <button class="btn sm secondary" data-act="damage" data-id="' + p.id + '">Charge damage</button> ';
+  if (p.status === 'awaiting') h += '<button class="btn sm secondary" data-act="handover" data-id="' + p.id + '">Hand over</button> ';
   if (p.status === 'repair') h += '<button class="btn sm ok" data-act="repaired" data-id="' + p.id + '">Mark repaired</button> ';
   if (p.id === 'GC-SK-027') h += '<a class="btn sm ghost" href="skate.html?id=' + p.id + '&view=admin">Photos</a> ';
   h += '<button class="btn sm ghost" data-act="edit" data-id="' + p.id + '">Edit</button> <button class="btn sm ghost" data-act="reprint" data-id="' + p.id + '">Reprint sticker</button>';
@@ -62,6 +63,7 @@ document.addEventListener('click', async e => {
     CR.toast('Reminder recorded (prototype: no message is sent)'); render(); return;
   }
   if (b.dataset.assign !== undefined) { openAssign(Number(b.dataset.assign)); return; }
+  if (b.dataset.act === 'handover') { openHandover(b.dataset.id); return; }
   if (b.dataset.act === 'reprint') { AdminQR.openSticker(b.dataset.id, 'Reprint sticker · ' + b.dataset.id); return; }
   if (b.dataset.act) openAction(b.dataset.act, b.dataset.id);
 });
@@ -83,12 +85,12 @@ function openAction(act, id){
   const p = CR.getPair(id); if (!p) return;
   const head = '<div class="row between"><h2 style="margin:0">' + id + '</h2><span class="badge ' + p.status + '">' + CR.statusLabel(p.status) + '</span></div><div class="muted small" style="margin-bottom:8px">Size ' + sizeCell(p) + ' · ' + brandCell(p) + (p.renter ? ' · ' + esc(p.renter.name) : '') + '</div>';
   if (act === 'checkout') {
-    openDlg(head + '<h3>Check out to skater</h3><div class="fields two"><div><label>Skater name</label><input type="text" id="coName"></div><div><label>Age</label><input type="number" id="coAge"></div></div><label>Parent / guardian</label><input type="text" id="coParent"><div class="fields two"><div><label>Return due</label><input type="date" id="coDue" value="2027-03-28"></div><div><label>Condition</label><select id="coCond"><option>Good</option><option>Fair</option></select></div></div>' + photoField('Condition photo at check-out') + '<div class="callout info small">The parent\'s card on file covers the $200 deposit authorization. Nothing is charged.</div><div class="row between" style="margin-top:12px">' + closeBtn() + '<button class="btn" id="coSave">Confirm check-out</button></div>');
+    openDlg(head + '<h3>Hand over skates · assign pair</h3><p class="small muted">After assigning, the parent scans the sticker with their phone. The pair stays <b>Awaiting handover scan</b> until then.</p><div class="fields two"><div><label>Skater name</label><input type="text" id="coName"></div><div><label>Age</label><input type="number" id="coAge"></div></div><label>Parent / guardian</label><input type="text" id="coParent"><div class="fields two"><div><label>Return due</label><input type="date" id="coDue" value="2027-03-28"></div><div><label>Condition</label><select id="coCond"><option>Good</option><option>Fair</option></select></div></div>' + photoField('Condition photo at check-out') + '<div class="callout info small">The parent\'s card on file covers the $200 deposit authorization. Nothing is charged.</div><div class="row between" style="margin-top:12px">' + closeBtn() + '<button class="btn" id="coSave">Assign pair</button></div>');
     wirePhoto();
     $('#coSave').addEventListener('click', () => {
       const name = $('#coName').value.trim(); if (!name) { CR.toast('Enter the skater name'); return; }
-      CR.updatePair(id, x => { x.status = 'rented'; x.renter = { name, age: $('#coAge').value, parent: $('#coParent').value.trim() }; x.checkedOut = CR.today(); x.due = $('#coDue').value; x.deposit = 'Card on file'; x.condition = $('#coCond').value; x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Checked out', note: 'Assigned to ' + name + '.', photo: pendingPhoto, by: 'Admin' }); });
-      dlg.close(); CR.toast(id + ' checked out'); render();
+      CR.updatePair(id, x => { x.status = 'awaiting'; x.handover = 'awaiting'; x.renter = { name, age: $('#coAge').value, parent: $('#coParent').value.trim() }; x.checkedOut = CR.today(); x.due = $('#coDue').value; x.deposit = 'Card on file'; x.condition = $('#coCond').value; x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Checked out', note: 'Assigned to ' + name + '.', photo: pendingPhoto, by: 'Admin' }); });
+      dlg.close(); CR.toast(id + ' assigned · awaiting handover scan'); render();
     });
   } else if (act === 'checkin') {
     openDlg(head + '<h3>Check in returned skates</h3><label>Condition on return</label><select id="ciCond"><option>Good</option><option>Fair</option><option>Damaged</option></select><label>Notes</label><textarea id="ciNotes" rows="2" placeholder="e.g. normal wear, blades need sharpening"></textarea>' + photoField('Condition photo at return') + '<div class="row between" style="margin-top:12px">' + closeBtn() + '<button class="btn ok" id="ciSave">Confirm check-in</button></div>');
@@ -141,11 +143,36 @@ function openAssign(i){
     const id = $('#asPair').value; if (!id) { CR.toast('No pair available in that size'); return; }
     const st2 = CR.loadState();
     const p = st2.pairs.find(x => x.id === id);
-    p.status = 'rented'; p.renter = { name: r.skater, age: r.age, parent: 'Parent: ' + r.parent }; p.checkedOut = CR.today(); p.due = '2027-03-28'; p.deposit = 'Card on file' + (r.cardLast4 ? ' ···· ' + r.cardLast4 : '');
+    p.status = 'awaiting'; p.handover = 'awaiting'; p.renter = { name: r.skater, age: r.age, parent: 'Parent: ' + r.parent }; p.checkedOut = CR.today(); p.due = '2027-03-28'; p.deposit = 'Card on file' + (r.cardLast4 ? ' ···· ' + r.cardLast4 : '');
     p.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Checked out', note: 'Sized at the season skate fitting and assigned to ' + r.skater + ' (online sign-up ' + r.conf + ').', photo: CR.PHOTOS ? CR.PHOTOS.good : null, by: 'Admin' });
     st2.signups[i].assignedPair = id;
     CR.saveState(st2);
-    dlg.close(); CR.toast(id + ' (size ' + p.size + ') assigned to ' + r.skater); render();
+    dlg.close(); CR.toast(id + ' (size ' + p.size + ') assigned to ' + r.skater + ' · awaiting handover scan'); render();
   });
 }
 
+
+function openHandover(id){
+  const p = CR.getPair(id); if (!p) return;
+  if (p.status !== 'awaiting') { CR.toast(id + ' is not awaiting handover'); return; }
+  const scanned = p.handover === 'scanned';
+  openDlg('<div class="row between"><h2 style="margin:0">' + id + '</h2><span class="badge awaiting">' + (scanned ? 'Parent scanned' : 'Awaiting handover scan') + '</span></div>'
+    + '<div class="muted small" style="margin-bottom:8px">Size ' + sizeCell(p) + ' · ' + brandCell(p) + (p.renter ? ' · ' + esc(p.renter.name) : '') + '</div>'
+    + '<h3>Hand over skates</h3>'
+    + (scanned
+        ? '<div class="callout ok small"><b>Parent scan received.</b> The parent opened this pair\'s record on their phone' + (p.handoverAt ? ' (' + CR.fmtDate(p.handoverAt) + ')' : '') + '.</div>'
+        : '<div class="callout warn small"><b>Awaiting handover scan.</b> Ask the parent to scan the sticker on these skates with their own phone. That opens the record page with the damage-report reminder.</div>')
+    + '<div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn secondary" id="hoScan"><svg class="i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg> Scan sticker</button>'
+    + '<a class="btn ghost" target="_blank" rel="noopener" href="skate.html?id=' + id + '&handover=1">Open parent record page</a>'
+    + (scanned ? '' : '<button type="button" class="btn ghost" id="hoSim">Simulate parent scan</button>') + '</div>'
+    + '<p class="proto-note"><span class="proto-label">Prototype note</span>In this demo each phone keeps its own data, so the parent\'s scan can\'t reach the admin phone. "Simulate parent scan" stands in for it. In production the parent\'s scan syncs live and unlocks "Mark handed over" automatically.</p>'
+    + '<div class="row between" style="margin-top:12px">' + closeBtn() + '<button class="btn" id="hoDone"' + (scanned ? '' : ' disabled') + '>Mark handed over</button></div>');
+  const sim = document.getElementById('hoSim');
+  if (sim) sim.addEventListener('click', () => { CR.updatePair(id, x => { x.handover = 'scanned'; x.handoverAt = CR.today(); x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Parent scan', note: 'Parent scanned the sticker at handover (simulated in demo).', by: 'Parent' }); }); render(); openHandover(id); });
+  document.getElementById('hoScan').addEventListener('click', () => { dlg.close(); if (window.AdminScan) AdminScan.openScan(id); });
+  document.getElementById('hoDone').addEventListener('click', () => {
+    CR.updatePair(id, x => { x.status = 'rented'; x.handover = 'done'; x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Handed over', note: 'Handed over to ' + (x.renter ? x.renter.name : 'skater') + ' after parent scan.', by: 'Admin' }); });
+    dlg.close(); CR.toast(id + ' handed over'); render();
+  });
+}
+window.openHandover = openHandover;

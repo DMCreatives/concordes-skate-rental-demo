@@ -9,14 +9,14 @@
 <link rel="icon" href="assets/concordes-logo-badge.png">
 <link rel="preload" href="assets/fonts/BarlowCondensed-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612161622">
+<link rel="stylesheet" href="styles.css?v=202612161624">
 </head>
 <body>
 <div id="site-header"></div>
 <main id="main"></main>
 <div id="site-footer"></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-<script src="app.js?v=202612161622"></script>
+<script src="app.js?v=202612161624"></script>
 <script>
 CR.mountHeader('skate.html?id=GC-SK-027');
 const esc = CR.esc;
@@ -69,6 +69,10 @@ function render(){
 
     + (adminView || p.id !== 'GC-SK-027' ? '' : '<figure class="pair-photo"><picture><source type="image/webp" srcset="img/rowan/hero-800.webp 800w, img/rowan/hero.webp 1600w" sizes="(min-width: 820px) 1080px, 100vw"><img src="' + ROWAN_IMG.hero + '" srcset="img/rowan/hero-800.jpg 800w, img/rowan/hero.jpg 1600w" sizes="(min-width: 820px) 1080px, 100vw" alt="Rowan\'s skate: black short-track boot on its blade with blue blade guards" width="1600" height="952"></picture><figcaption>Pair ' + p.id + ' · photo on file</figcaption></figure>')
     + (adminView && p.id === 'GC-SK-027' ? adminGallery(p) : '')
+    + (!adminView && p.status === 'awaiting' ? '<section class="card handover-card no-print"><h2>' + (p.handover === 'scanned' ? 'Thank you, your scan is recorded' : 'Confirm you have received these skates') + '</h2>'
+        + '<p class="small">Please check the skates now. If you notice any damage or problem that isn\'t listed in the condition history, report it with photos using <b>Help! My skates are damaged!</b> within the first few days, so you\'re not charged for anything that was already there.</p>'
+        + (p.handover === 'scanned' ? '' : '<button class="btn block" id="hoConfirm">Confirm I have received these skates</button>')
+        + '<p class="proto-note"><span class="proto-label">Prototype note</span>In production this confirmation syncs live to the rental desk and lets the admin mark the pair handed over. In this demo it is saved on this phone only.</p></section>' : '')
     + '<div class="grid side">'
     + '<div>'
     + '<section class="card"><h2>Current rental</h2>' + (r
@@ -129,6 +133,8 @@ const hp = document.getElementById('helpPhoto');
 if (hp) hp.addEventListener('change', async e => { if (e.target.files[0]) { const d = await CR.fileToDataUrl(e.target.files[0]); document.getElementById('helpPrev').innerHTML = '<figure><img src="' + d + '" alt="Selected photo"></figure>'; } });
 const hs = document.getElementById('helpSubmit');
 if (hs) hs.addEventListener('click', () => { document.getElementById('helpMsg').hidden = false; });
+const hc = document.getElementById('hoConfirm');
+if (hc) hc.addEventListener('click', () => { CR.updatePair(id, x => { x.handover = 'scanned'; x.handoverAt = CR.today(); x.history.unshift({ date: CR.today(), ts: new Date().toISOString(), type: 'Parent scan', note: 'Parent confirmed receiving the skates from the record page.', by: 'Parent' }); }); render(); CR.toast('Thank you, receipt confirmed'); });
 </script>
 </body>
 </html>

@@ -82,7 +82,7 @@
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function fmtDate(d){ if(!d) return '—'; const dt = new Date(d + 'T12:00:00'); return isNaN(dt) ? d : dt.toLocaleDateString('en-CA', { year:'numeric', month:'short', day:'numeric' }); }
   function today(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  function statusLabel(s){ return ({available:'Available', rented:'Rented', overdue:'Overdue', repair:'Repair'})[s] || s; }
+  function statusLabel(s){ return ({available:'Available', rented:'Rented', overdue:'Overdue', repair:'Repair', awaiting:'Awaiting handover scan'})[s] || s; }
   function isPlaceholder(v){ return !v || /^tb[cd]$/i.test(String(v).trim()); }
 
   let toastTimer;
